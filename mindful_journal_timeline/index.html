@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Mindful Journey - Calendar</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;500;600;700&amp;family=DM+Sans:wght@400;500;700&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#d4a574",
+                        "primary-dark": "#b88a5c",
+                        "background-dark": "#0a0e1a",
+                        "surface-dark": "#131b2e",
+                        "text-main": "#e8e6e3",
+                        "sidebar-bg": "#0f1523",
+                        "mindful-bg": "#0a0e1a",
+                        "mindful-surface": "#131b2e",
+                        "mindful-text": "#e8e6e3",
+                        "mindful-muted": "#9ca3af",
+                        "mindful-accent": "#d4a574",
+                        "mindful-gold": "#d4a574",
+                        "mindful-border": "rgba(232, 230, 227, 0.08)",
+                    },
+                    fontFamily: {
+                        "display": ["Crimson Pro", "serif"],
+                        "body": ["DM Sans", "sans-serif"]
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0a0e1a;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #151a25;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d4a574;
+        }
+
+        .gold-gradient {
+            background: linear-gradient(135deg, #d4a574 0%, #a87b50 100%);
+        }
+    </style>
+</head>
+
+<body
+    class="bg-mindful-bg text-mindful-text font-display antialiased min-h-screen flex selection:bg-mindful-accent selection:text-white overflow-hidden">
+    <!-- Sidebar -->
+    <aside
+        class="fixed top-0 left-0 z-40 w-64 h-screen transition-transform -translate-x-full lg:translate-x-0 border-r border-slate-800 bg-sidebar-bg">
+        <div class="h-full px-6 py-8 overflow-y-auto flex flex-col justify-between">
+            <div>
+                <a class="flex items-center mb-10 group" href="#">
+                    <div
+                        class="w-10 h-10 rounded-xl bg-primary/20 flex items-center justify-center mr-3 group-hover:bg-primary/30 transition-colors border border-primary/20">
+                        <span class="material-icons-round text-primary text-2xl">spa</span>
+                    </div>
+                    <span
+                        class="self-center text-2xl font-display font-bold whitespace-nowrap text-text-main tracking-tight">Mindful</span>
+                </a>
+                <ul class="space-y-1 font-medium text-sm">
+                    <li><a class="flex items-center p-3 text-slate-400 rounded-lg hover:bg-slate-800 group transition-all duration-200 hover:text-primary"
+                            href="../mindful_home_dashboard/index.html"><span
+                                class="material-icons-round group-hover:text-primary transition-colors">dashboard</span><span
+                                class="ml-3">Home</span></a></li>
+                    <li><a class="flex items-center p-3 text-slate-400 rounded-lg hover:bg-slate-800 group transition-all duration-200 hover:text-primary"
+                            href="../mindful_diary_editor/index.html"><span
+                                class="material-icons-round group-hover:text-primary transition-colors">book</span><span
+                                class="ml-3">Diary</span></a></li>
+                    <li><a class="flex items-center p-3 text-slate-400 rounded-lg hover:bg-slate-800 group transition-all duration-200 hover:text-primary"
+                            href="../mindful_insights_&_patterns/index.html"><span
+                                class="material-icons-round group-hover:text-primary transition-colors">insights</span><span
+                                class="ml-3">Insights</span></a></li>
+                    <li><a class="flex items-center p-3 text-slate-400 rounded-lg hover:bg-slate-800 group transition-all duration-200 hover:text-primary"
+                            href="../mindful_personal_goals/index.html"><span
+                                class="material-icons-round group-hover:text-primary transition-colors">track_changes</span><span
+                                class="ml-3">Goals</span></a></li>
+                    <li class="relative">
+                        <div
+                            class="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-8 rounded-r-full bg-gradient-to-b from-[#d4a574] to-[#a67c52] -ml-6">
+                        </div>
+                        <a class="flex items-center p-3 text-primary bg-primary/10 rounded-lg group"
+                            href="./index.html"><span class="material-icons-round">calendar_today</span><span
+                                class="ml-3 font-semibold">Calendar</span></a>
+                    </li>
+                </ul>
+            </div>
+            <!-- User Profile -->
+            <div class="space-y-4">
+                <div
+                    class="flex items-center p-3 bg-slate-800/50 rounded-xl cursor-pointer hover:bg-slate-800 transition-colors border border-transparent hover:border-slate-700">
+                    <a id="sidebar-profile-img" class="w-10 h-10 overflow-hidden rounded-full border border-primary/30"
+                        href="../settings__look_&_security_1/index.html">
+                        <img alt="User profile photo" class="w-full h-full object-cover"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuB2c-1pMH72l01WzFDO_L22oXbR61tBRZR7VzsiHPrtvkvPaaJ1SQ6zDnYopqMRNSTFpK0SkEZZvo-i4ERskCjeOTNgh67yBdYiPFv4gzAVqYak-F8QYMtJA-Itsqu_VgwZSXjVDp4U_Ac6anLAm8aiDYtmZiZVmi_xb4w_UegS44nTyvag_Drx7vEAMivOIxPDAIULzccEtk3nov4VCq1SIzHdD2QpVa67KGVesEfZ2ywv7xf9HQx3Yv947OfBfNfo6zZmFH8gcTU" />
+                    </a>
+                    <div class="pl-3">
+                        <a id="sidebar-profile-name"
+                            class="text-sm font-semibold text-text-main hover:text-primary transition-colors"
+                            href="../settings__look_&_security_1/index.html">Elena R.</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="flex-1 lg:ml-64 h-screen overflow-y-auto bg-mindful-bg relative">
+        <div class="max-w-[1600px] mx-auto p-4 sm:p-6 lg:p-8 h-full flex flex-col">
+            <!-- Header -->
+            <header class="flex flex-col md:flex-row md:items-center justify-between mb-8 gap-4">
+                <div>
+                    <h1 class="text-3xl font-serif font-bold text-mindful-text">Timeline</h1>
+                    <p class="text-mindful-muted mt-1 text-sm font-body">Reflect on your journey, one day at a time.</p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button onclick="goToToday()"
+                        class="px-4 py-2 bg-mindful-surface border border-mindful-border rounded-lg text-sm font-medium text-mindful-text hover:bg-white/5 transition-colors">
+                        Jump to Today
+                    </button>
+                    <a href="../mindful_diary_editor/index.html"
+                        class="gold-gradient text-white px-5 py-2 rounded-lg text-sm font-medium flex items-center gap-2 shadow-lg shadow-mindful-gold/20 hover:brightness-110 transition-all">
+                        <span class="material-icons-round text-sm">edit</span>
+                        New Entry
+                    </a>
+                </div>
+            </header>
+
+            <!-- Layout: Calendar + Side Panel -->
+            <div class="flex flex-col xl:flex-row gap-6 flex-1 min-h-0">
+
+                <!-- Calendar Section -->
+                <div
+                    class="flex-1 flex flex-col bg-mindful-surface/50 backdrop-blur-sm rounded-2xl shadow-sm border border-mindful-border overflow-hidden">
+
+                    <!-- Month Navigation -->
+                    <div class="flex items-center justify-between p-6 border-b border-mindful-border bg-mindful-bg/50">
+                        <h2 id="month-display" class="text-2xl font-serif font-bold text-mindful-text w-48">October 2023
+                        </h2>
+                        <div class="flex items-center gap-2">
+                            <button onclick="analyzeMonth()"
+                                class="flex items-center gap-2 px-3 py-1.5 bg-mindful-gold/10 text-mindful-gold text-xs font-bold uppercase tracking-wider rounded-lg hover:bg-mindful-gold/20 transition-all border border-mindful-gold/20 mr-2">
+                                <span class="material-icons-round text-sm">analytics</span> Analyze
+                            </button>
+                            <button onclick="changeMonth(-1)"
+                                class="p-2 rounded-lg hover:bg-white/5 text-mindful-muted hover:text-mindful-gold transition-all">
+                                <span class="material-icons-round">chevron_left</span>
+                            </button>
+                            <button onclick="changeMonth(1)"
+                                class="p-2 rounded-lg hover:bg-white/5 text-mindful-muted hover:text-mindful-gold transition-all">
+                                <span class="material-icons-round">chevron_right</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Days Header -->
+                    <div class="grid grid-cols-7 border-b border-mindful-border bg-mindful-surface/30">
+                        <div class="py-3 text-center text-xs font-bold text-mindful-gold/80 uppercase tracking-widest">
+                            Sun</div>
+                        <div class="py-3 text-center text-xs font-bold text-mindful-gold/80 uppercase tracking-widest">
+                            Mon</div>
+                        <div class="py-3 text-center text-xs font-bold text-mindful-gold/80 uppercase tracking-widest">
+                            Tue</div>
+                        <div class="py-3 text-center text-xs font-bold text-mindful-gold/80 uppercase tracking-widest">
+                            Wed</div>
+                        <div class="py-3 text-center text-xs font-bold text-mindful-gold/80 uppercase tracking-widest">
+                            Thu</div>
+                        <div class="py-3 text-center text-xs font-bold text-mindful-gold/80 uppercase tracking-widest">
+                            Fri</div>
+                        <div class="py-3 text-center text-xs font-bold text-mindful-gold/80 uppercase tracking-widest">
+                            Sat</div>
+                    </div>
+
+                    <!-- Calendar Grid (Injected by JS) -->
+                    <div id="calendar-grid" class="grid grid-cols-7 flex-1 auto-rows-fr gap-px bg-mindful-border">
+                        <!-- JS renders cells here -->
+                    </div>
+                </div>
+
+                <!-- Side Panel: Day Details -->
+                <div class="xl:w-96 flex flex-col gap-6">
+                    <!-- Selected Day View -->
+                    <div
+                        class="bg-mindful-surface rounded-2xl shadow-sm border border-mindful-border flex flex-col flex-1 overflow-hidden h-full">
+
+                        <!-- Header for Day -->
+                        <div class="p-6 border-b border-mindful-border bg-white/[0.02]">
+                            <div class="flex items-center justify-between">
+                                <h3 id="selected-date-display"
+                                    class="font-serif text-xl font-bold text-mindful-text flex items-center gap-2">
+                                    October 14th
+                                </h3>
+                                <span id="today-badge"
+                                    class="hidden px-2 py-0.5 rounded text-[10px] font-bold bg-mindful-gold text-mindful-bg">TODAY</span>
+                            </div>
+                        </div>
+
+                        <!-- Content Area -->
+                        <div id="day-content" class="p-6 flex-1 overflow-y-auto">
+                            <!-- JS populates entries here -->
+                            <div class="flex flex-col items-center justify-center text-center h-full opacity-60">
+                                <span class="material-icons-round text-4xl mb-2">event_note</span>
+                                <p>Select a day to view entries.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Stats / Streak (Small Card) -->
+                    <div
+                        class="bg-gradient-to-br from-mindful-gold/10 to-transparent rounded-xl p-6 border border-mindful-gold/20 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs text-mindful-gold font-bold uppercase tracking-wide">Total
+                                Entries</span>
+                            <div class="text-3xl font-bold text-mindful-text mt-1" id="total-entries-count">0</div>
+                        </div>
+                        <div
+                            class="w-10 h-10 rounded-full bg-mindful-gold/20 flex items-center justify-center text-mindful-gold">
+                            <span class="material-icons-round">history_edu</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Read Entry Modal -->
+    <div id="read-entry-modal"
+        class="fixed inset-0 z-50 hidden flex items-center justify-center bg-black/80 backdrop-blur-sm opacity-0 transition-opacity duration-300">
+        <div
+            class="bg-surface-dark w-full max-w-3xl rounded-2xl border border-mindful-border shadow-2xl transform scale-95 transition-transform duration-300 overflow-hidden mx-4 flex flex-col max-h-[85vh]">
+
+            <!-- Modal Header -->
+            <div class="px-8 py-6 border-b border-mindful-border bg-sidebar-bg flex justify-between items-start">
+                <div>
+                    <span id="read-date"
+                        class="text-xs font-bold text-mindful-gold uppercase tracking-wider mb-2 block">Date</span>
+                    <h2 id="read-title" class="text-3xl font-serif font-bold text-mindful-text">Title</h2>
+                </div>
+                <button onclick="closeReadModal()"
+                    class="p-2 rounded-full hover:bg-white/5 text-mindful-text-muted hover:text-white transition-colors">
+                    <span class="material-icons-round">close</span>
+                </button>
+            </div>
+
+            <!-- Modal Content -->
+            <div id="read-content"
+                class="p-8 overflow-y-auto text-lg leading-loose text-mindful-text/90 font-serif whitespace-pre-wrap">
+                <!-- Content injected here -->
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="px-8 py-4 border-t border-mindful-border bg-sidebar-bg flex justify-between items-center">
+                <div class="flex items-center gap-2 text-xs text-mindful-text-muted">
+                    <span class="material-icons-round text-sm">auto_awesome</span>
+                    <span>AI Analysis available in Editor</span>
+                </div>
+                <button onclick="closeReadModal()"
+                    class="px-6 py-2 bg-mindful-surface border border-mindful-border rounded-lg text-mindful-text hover:bg-white/5 transition-colors">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Monthly Insights Modal -->
+    <div id="month-insights-modal"
+        class="fixed inset-0 z-50 hidden flex items-center justify-center bg-black/80 backdrop-blur-sm opacity-0 transition-opacity duration-300">
+        <div
+            class="bg-surface-dark w-full max-w-2xl rounded-2xl border border-mindful-gold/30 shadow-[0_0_50px_rgba(212,165,116,0.1)] transform scale-95 transition-transform duration-300 overflow-hidden mx-4 flex flex-col max-h-[85vh]">
+
+            <div class="px-8 py-6 border-b border-mindful-border bg-sidebar-bg flex justify-between items-center">
+                <h2 class="text-2xl font-serif font-bold text-mindful-text flex items-center gap-2">
+                    <span class="material-icons-round text-mindful-gold">auto_awesome</span>
+                    Monthly Insights
+                </h2>
+                <button onclick="closeInsightsModal()"
+                    class="p-2 rounded-full hover:bg-white/5 text-mindful-text-muted hover:text-white transition-colors">
+                    <span class="material-icons-round">close</span>
+                </button>
+            </div>
+
+            <div id="insights-content"
+                class="p-8 overflow-y-auto text-mindful-text/90 space-y-4 font-body leading-relaxed">
+                <!-- AI Content Injected Here -->
+                <div class="flex flex-col items-center justify-center h-48 animate-pulse text-mindful-gold">
+                    <span class="material-icons-round text-4xl mb-4">psychology</span>
+                    <p>Analyzing your month...</p>
+                </div>
+            </div>
+
+            <div class="px-8 py-4 border-t border-mindful-border bg-sidebar-bg flex justify-end">
+                <button onclick="closeInsightsModal()"
+                    class="px-6 py-2 bg-mindful-gold text-mindful-bg font-bold rounded-lg hover:bg-white transition-colors">
+                    Done
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../common/diary_data.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

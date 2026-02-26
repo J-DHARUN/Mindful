@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Mindful Home - Theme Synced</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;500;600;700&amp;family=DM+Sans:wght@400;500;700&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#d4a574", // Gold Accent
+                        "primary-dark": "#b88a5c",
+                        "background-dark": "#0a0e1a", // Deep Navy
+                        "surface-dark": "#131b2e",
+                        "text-main": "#e8e6e3", // Soft White/Beige
+                        "sidebar-bg": "#0f1523",
+                    },
+                    fontFamily: {
+                        "display": ["Crimson Pro", "serif"],
+                        "body": ["DM Sans", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background-color: #334155;
+            border-radius: 20px;
+        }
+
+        .text-gradient-gold {
+            background: linear-gradient(135deg, #d4a574 0%, #a67c52 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stats-card {
+            background-color: #131b2e;
+            border: 1px solid rgba(212, 165, 116, 0.2);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stats-card:hover {
+            border-color: #d4a574;
+            box-shadow: 0 4px 20px -5px rgba(212, 165, 116, 0.15);
+        }
+
+        .stats-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(212, 165, 116, 0.05), transparent 60%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+
+        .stats-card:hover::before {
+            opacity: 1;
+        }
+
+        .sidebar-active-indicator {
+            background: linear-gradient(to bottom, #d4a574, #a67c52);
+        }
+
+        body {
+            background-color: #0a0e1a;
+            color: #e8e6e3;
+        }
+    </style>
+</head>
+
+<body
+    class="font-body bg-background-dark text-text-main antialiased min-h-screen flex selection:bg-primary selection:text-white transition-colors duration-300">
+    <aside
+        class="fixed top-0 left-0 z-40 w-64 h-screen transition-transform -translate-x-full lg:translate-x-0 border-r border-slate-800 bg-sidebar-bg">
+        <div class="h-full px-6 py-8 overflow-y-auto flex flex-col justify-between">
+            <div>
+                <a class="flex items-center mb-10 group" href="#">
+                    <div
+                        class="w-10 h-10 rounded-xl bg-primary/20 flex items-center justify-center mr-3 group-hover:bg-primary/30 transition-colors border border-primary/20">
+                        <span class="material-icons-round text-primary text-2xl">spa</span>
+                    </div>
+                    <span
+                        class="self-center text-2xl font-display font-bold whitespace-nowrap text-text-main tracking-tight">Mindful</span>
+                </a>
+                <ul class="space-y-1 font-medium text-sm">
+                    <li class="relative">
+                        <div
+                            class="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-8 rounded-r-full sidebar-active-indicator -ml-6">
+                        </div>
+                        <a class="flex items-center p-3 text-primary bg-primary/10 rounded-lg group"
+                            href="./index.html">
+                            <span class="material-icons-round">dashboard</span>
+                            <span class="ml-3 font-semibold">Home</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="flex items-center p-3 text-slate-400 rounded-lg hover:bg-slate-800 group transition-all duration-200 hover:text-primary"
+                            href="../mindful_diary_editor/index.html">
+                            <span class="material-icons-round group-hover:text-primary transition-colors">book</span>
+                            <span class="ml-3">Diary</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="flex items-center p-3 text-slate-400 rounded-lg hover:bg-slate-800 group transition-all duration-200 hover:text-primary"
+                            href="../mindful_insights_&_patterns/index.html">
+                            <span
+                                class="material-icons-round group-hover:text-primary transition-colors">insights</span>
+                            <span class="ml-3">Insights</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="flex items-center p-3 text-slate-400 rounded-lg hover:bg-slate-800 group transition-all duration-200 hover:text-primary"
+                            href="../mindful_personal_goals/index.html">
+                            <span
+                                class="material-icons-round group-hover:text-primary transition-colors">track_changes</span>
+                            <span class="ml-3">Goals</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="flex items-center p-3 text-slate-400 rounded-lg hover:bg-slate-800 group transition-all duration-200 hover:text-primary"
+                            href="../mindful_journal_timeline/index.html">
+                            <span
+                                class="material-icons-round group-hover:text-primary transition-colors">calendar_today</span>
+                            <span class="ml-3">Calendar</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            <div class="space-y-4">
+                <div
+                    class="flex items-center p-3 bg-slate-800/50 rounded-xl cursor-pointer hover:bg-slate-800 transition-colors border border-transparent hover:border-slate-700">
+                    <a id="sidebar-profile-img" class="w-10 h-10 overflow-hidden rounded-full border border-primary/30"
+                        href="../settings__look_&_security_1/index.html">
+                        <img alt="User profile photo" class="w-full h-full object-cover"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuB2c-1pMH72l01WzFDO_L22oXbR61tBRZR7VzsiHPrtvkvPaaJ1SQ6zDnYopqMRNSTFpK0SkEZZvo-i4ERskCjeOTNgh67yBdYiPFv4gzAVqYak-F8QYMtJA-Itsqu_VgwZSXjVDp4U_Ac6anLAm8aiDYtmZiZVmi_xb4w_UegS44nTyvag_Drx7vEAMivOIxPDAIULzccEtk3nov4VCq1SIzHdD2QpVa67KGVesEfZ2ywv7xf9HQx3Yv947OfBfNfo6zZmFH8gcTU" />
+                    </a>
+                    <div class="pl-3">
+                        <a id="sidebar-profile-name"
+                            class="text-sm font-semibold text-text-main hover:text-primary transition-colors"
+                            href="../settings__look_&_security_1/index.html">Elena R.</a>
+                        <div class="text-xs text-slate-400">Free Plan</div>
+                    </div>
+                </div>
+                <div
+                    class="flex items-center justify-between px-3 py-2 text-xs text-slate-400 border-t border-slate-800 pt-4">
+                    <span>Appearance</span>
+                    <button
+                        class="w-10 h-6 bg-slate-700 rounded-full flex items-center transition-colors duration-300 focus:outline-none shadow-inner">
+                        <div
+                            class="w-4 h-4 bg-primary rounded-full shadow-md transform translate-x-5 transition-transform duration-300">
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </aside>
+    <main class="p-4 lg:ml-64 w-full h-screen overflow-y-auto bg-background-dark">
+        <div class="max-w-6xl mx-auto py-8 px-4">
+            <header class="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div>
+                    <h2 id="current-date"
+                        class="text-sm uppercase tracking-wider text-slate-400 font-semibold mb-1 font-body">Thursday,
+                        Oct 26</h2>
+                    <h1 class="text-4xl md:text-5xl font-bold font-display text-text-main mb-2">
+                        <span id="greeting-text">Welcome back,</span> <span id="user-name"
+                            class="text-gradient-gold">Elena</span>
+                    </h1>
+                    <p class="text-slate-400 text-lg font-light font-display italic">Your mind is a garden. What will
+                        you plant today?</p>
+                </div>
+                <button id="new-entry-btn"
+                    class="bg-primary hover:bg-primary-dark text-white font-medium py-3 px-6 rounded-lg shadow-lg shadow-primary/10 flex items-center transition-all transform hover:-translate-y-0.5 active:translate-y-0 font-body">
+                    <span class="material-icons-round mr-2">edit_note</span>
+                    New Entry
+                </button>
+            </header>
+            <section class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+                <div class="stats-card rounded-xl p-6 shadow-sm cursor-default">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="p-3 bg-primary/10 rounded-lg text-primary border border-primary/10">
+                            <span class="material-icons-round text-2xl">library_books</span>
+                        </div>
+                        <span
+                            class="text-xs font-medium text-emerald-400 flex items-center bg-emerald-500/10 px-2 py-1 rounded-full border border-emerald-500/10">
+                            <span class="material-icons-round text-sm mr-1">trending_up</span> +3 this week
+                        </span>
+                    </div>
+                    <div class="text-3xl font-bold font-display text-text-main mb-1">142</div>
+                    <div class="text-sm text-slate-400 font-body">Total Entries</div>
+                </div>
+                <div class="stats-card rounded-xl p-6 shadow-sm cursor-default">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="p-3 bg-primary/10 rounded-lg text-primary border border-primary/10">
+                            <span class="material-icons-round text-2xl">local_fire_department</span>
+                        </div>
+                        <span
+                            class="text-xs font-medium text-primary flex items-center bg-primary/10 px-2 py-1 rounded-full border border-primary/10">
+                            Best: 12 days
+                        </span>
+                    </div>
+                    <div class="text-3xl font-bold font-display text-text-main mb-1">8 Days</div>
+                    <div class="text-sm text-slate-400 font-body">Current Streak</div>
+                </div>
+                <div class="stats-card rounded-xl p-6 shadow-sm cursor-default">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="p-3 bg-primary/10 rounded-lg text-primary border border-primary/10">
+                            <span class="material-icons-round text-2xl">mood</span>
+                        </div>
+                        <span
+                            class="text-xs font-medium text-slate-400 flex items-center bg-slate-500/10 px-2 py-1 rounded-full border border-slate-500/10">
+                            Last 7 days
+                        </span>
+                    </div>
+                    <div class="text-3xl font-bold font-display text-text-main mb-1">Calm</div>
+                    <div class="text-sm text-slate-400 font-body">Dominant Mood</div>
+                </div>
+            </section>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <div class="lg:col-span-2">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-xl font-bold font-display text-text-main">Recent Entries</h3>
+                        <a class="text-sm text-primary hover:text-primary-dark font-medium hover:underline font-body"
+                            href="#">View All</a>
+                    </div>
+                    <div class="space-y-4">
+                        <div id="recent-entries-container" class="space-y-4">
+                            <!-- Entries will be dynamically inserted here -->
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:col-span-1 space-y-6">
+                    <div
+                        class="bg-gradient-to-br from-primary/10 to-surface-dark rounded-xl p-6 border border-primary/20 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 -mt-4 -mr-4 w-24 h-24 bg-primary/10 rounded-full blur-2xl">
+                        </div>
+                        <h3 class="text-lg font-bold font-display text-text-main mb-3 relative z-10">Daily Prompt
+                        </h3>
+                        <p id="daily-prompt-text"
+                            class="text-sm text-slate-300 font-display italic mb-4 relative z-10 min-h-[3rem]">
+                            "Loading your daily inspiration..."
+                        </p>
+                        <div class="flex gap-2 relative z-10">
+                            <button
+                                class="answer-now-btn text-xs bg-primary text-white px-4 py-2 rounded-lg font-medium hover:bg-primary-dark transition-colors font-body shadow-lg shadow-primary/20 flex-1">
+                                Answer Now
+                            </button>
+                            <button id="reroll-prompt-btn"
+                                class="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white transition-colors"
+                                title="Get a difference quote">
+                                <span class="material-icons-round text-lg">refresh</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="bg-surface-dark rounded-xl border border-slate-800 shadow-sm overflow-hidden">
+                        <div class="p-4 border-b border-slate-800 flex justify-between items-center">
+                            <h3 class="font-bold font-display text-text-main">Mood Landscape</h3>
+                            <button class="text-xs text-slate-400 hover:text-white transition-colors"><span
+                                    class="material-icons-round text-lg">more_horiz</span></button>
+                        </div>
+                        <div class="relative h-48 w-full bg-slate-900">
+                            <img alt="Abstract fluid art representing mood landscape with dark blues and gold swirls"
+                                class="w-full h-full object-cover opacity-80 hover:opacity-100 transition-opacity duration-500"
+                                data-alt="Abstract dark blue and gold fluid art pattern"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAHKC4PXYwphMgY6zLVZBXZXTK-t0OJuAt1wX59-pATcBUtWl33dDmiituY_d05JJdR-xUar150dsZNhQgFNtAOqdVWvrt4Q9JwyeP1fCp7_cOu1qpwnxC_h_BwnojXFos-gAaRFs1Nqw1_9oRI-USownACznFToBqjywoQ-cmXd_ehwpSILktcrf-W2trBvs7y3OeMbo7ktsazhTWkZ7vTWVzz9mS1fyc7NYooMVvouI-RkCdCVhO9qGajbQfvueXtaDLKnO1HFVU" />
+                            <div class="absolute bottom-3 left-3 flex gap-2">
+                                <span
+                                    class="bg-black/60 backdrop-blur-md text-white text-[10px] px-2 py-1 rounded border border-white/10 font-body">Calm
+                                    60%</span>
+                                <span
+                                    class="bg-black/60 backdrop-blur-md text-white text-[10px] px-2 py-1 rounded border border-white/10 font-body">Anxious
+                                    15%</span>
+                            </div>
+                        </div>
+                        <div class="p-4">
+                            <p class="text-xs text-slate-400 font-body leading-relaxed">
+                                Your entries this week show a trend towards calmness, visualized here as a serene
+                                dark
+                                ocean.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script src="../common/diary_data.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

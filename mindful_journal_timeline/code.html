@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Mindful Journal Timeline - Enhanced Calendar</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "mindful-bg": "#0a0e1a",
+                        "mindful-surface": "#1a1f2e",
+                        "mindful-text": "#e8e6e3",
+                        "mindful-text-muted": "#9ca3af",
+                        "mindful-gold": "#d4a574",
+                        "mindful-gold-dark": "#a87b50",
+                        "mindful-bronze": "#8c6b4a",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0e1a; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1a1f2e; 
+            border-radius: 4px;
+            border: 1px solid #0a0e1a;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d4a574; 
+        }
+        .gold-gradient {
+            background: linear-gradient(135deg, #d4a574 0%, #a87b50 100%);
+        }
+    </style>
+</head>
+<body class="bg-mindful-bg text-mindful-text font-display min-h-screen flex overflow-hidden selection:bg-mindful-gold selection:text-mindful-bg">
+<aside class="hidden md:flex flex-col w-64 h-screen fixed left-0 top-0 border-r border-white/5 bg-mindful-bg z-50">
+<div class="p-8 pb-4 flex items-center gap-3">
+<div class="h-10 w-10 flex items-center justify-center gold-gradient rounded-full shadow-lg shadow-mindful-gold/20">
+<span class="material-icons text-white text-[20px]">menu_book</span>
+</div>
+<span class="text-2xl font-bold tracking-tight text-mindful-text">Mindful</span>
+</div>
+<nav class="flex-1 px-6 py-8 space-y-6">
+<a class="flex items-center gap-4 text-base font-medium text-mindful-text-muted hover:text-mindful-text transition-colors group" href="#">
+<span class="material-icons text-[24px] text-mindful-text-muted group-hover:text-mindful-gold transition-colors">grid_view</span>
+            Home
+        </a>
+<a class="flex items-center gap-4 text-base font-medium text-mindful-text-muted hover:text-mindful-text transition-colors group" href="#">
+<span class="material-icons text-[24px] text-mindful-text-muted group-hover:text-mindful-gold transition-colors">book</span>
+            Diary
+        </a>
+<a class="flex items-center gap-4 text-base font-medium text-mindful-text-muted hover:text-mindful-text transition-colors group" href="#">
+<span class="material-icons text-[24px] text-mindful-text-muted group-hover:text-mindful-gold transition-colors">insights</span>
+            Insights
+        </a>
+<a class="flex items-center gap-4 text-base font-medium text-mindful-text-muted hover:text-mindful-text transition-colors group" href="#">
+<span class="material-icons text-[24px] text-mindful-text-muted group-hover:text-mindful-gold transition-colors">track_changes</span>
+            Goals
+        </a>
+<a class="flex items-center gap-4 text-base font-medium text-mindful-gold transition-colors" href="#">
+<span class="material-icons text-[24px]">calendar_today</span>
+            Calendar
+        </a>
+</nav>
+<div class="px-6 pb-6 mt-auto space-y-6">
+<div class="flex items-center gap-3 text-sm text-mindful-text-muted">
+<div class="w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.4)]"></div>
+<span>Offline Ready</span>
+</div>
+<a class="flex items-center gap-4 text-base font-medium text-mindful-text-muted hover:text-mindful-text transition-colors group" href="#">
+<span class="material-icons text-[24px] text-mindful-text-muted group-hover:text-mindful-gold transition-colors">settings</span>
+            Settings
+        </a>
+<div class="p-3 bg-mindful-surface border border-white/5 rounded-2xl flex items-center gap-3">
+<div class="h-10 w-10 rounded-full bg-[#FFE8D6] flex items-center justify-center overflow-hidden flex-shrink-0">
+<img alt="User profile" class="h-full w-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDX5CfLOvSyBg-rN31_iHpR2uwBihYs9kaJ_xVewEFUxQEZ1GJLA5XOhVVtZMaYaMmAjO7VDRWc6SKIpW0j-u9rzV3vwCUuUOSFzedJ7CVpI_s1q0HjKZjb4PjAFqBUa4ztPjPrlKVmUNB4_9aUkKGwY4rnNeBJrMx1oMgOfVJeeRby2I583ZQkpfemoPcrGzTAr7CzbCG6O_BzDQPEIoJwRIcgAx5A9LVGDJideZxm8d2EVpBgkI-wRGKYxHlQsjLiNNrLPtpch0M"/>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-sm font-bold text-mindful-text truncate">Elena R.</p>
+<p class="text-xs text-mindful-gold truncate">Free Plan</p>
+</div>
+</div>
+</div>
+</aside>
+<main class="flex-1 md:ml-64 h-screen overflow-y-auto bg-mindful-bg">
+<div class="max-w-[1600px] mx-auto p-4 sm:p-6 lg:p-8 h-full flex flex-col">
+<header class="flex items-center justify-between mb-8">
+<div>
+<h1 class="text-3xl font-bold text-mindful-text">Calendar</h1>
+<p class="text-mindful-text-muted mt-1">October 2023</p>
+</div>
+<div class="flex items-center gap-4">
+<button class="flex items-center gap-2 px-4 py-2 bg-mindful-surface border border-white/10 rounded-lg text-sm font-medium text-mindful-text hover:bg-white/5 transition-colors">
+<span class="material-icons text-sm">filter_list</span>
+                    Filter
+                </button>
+<button class="gold-gradient text-white px-4 py-2 rounded-lg text-sm font-medium flex items-center gap-2 shadow-lg shadow-mindful-gold/20 hover:brightness-110 transition-all">
+<span class="material-icons text-sm">add</span>
+                    New Entry
+                </button>
+</div>
+</header>
+<div class="flex flex-col xl:flex-row gap-6 flex-1 min-h-0">
+<div class="flex-1 flex flex-col bg-mindful-bg rounded-2xl shadow-sm border border-white/5 overflow-hidden">
+<div class="flex items-center justify-between p-4 border-b border-white/5 bg-mindful-surface/50">
+<div class="flex items-center gap-2">
+<div class="flex items-center gap-1 bg-mindful-surface border border-white/5 p-1 rounded-lg">
+<button class="p-1.5 rounded-md hover:bg-white/5 text-mindful-text-muted hover:text-mindful-gold transition-all">
+<span class="material-icons text-lg">chevron_left</span>
+</button>
+<span class="px-4 text-sm font-semibold text-mindful-text min-w-[120px] text-center">October 2023</span>
+<button class="p-1.5 rounded-md hover:bg-white/5 text-mindful-text-muted hover:text-mindful-gold transition-all">
+<span class="material-icons text-lg">chevron_right</span>
+</button>
+</div>
+<button class="px-3 py-1.5 text-xs font-medium text-mindful-gold border border-mindful-gold/20 rounded-lg hover:bg-mindful-gold/10 transition-colors">
+                            Today
+                        </button>
+</div>
+<div class="flex gap-4 text-xs">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+<span class="text-mindful-text-muted">Good</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+<span class="text-mindful-text-muted">Neutral</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span>
+<span class="text-mindful-text-muted">Heavy</span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-7 border-b border-white/5 bg-mindful-surface">
+<div class="py-3 text-center text-[10px] font-bold text-mindful-gold uppercase tracking-widest">Mon</div>
+<div class="py-3 text-center text-[10px] font-bold text-mindful-gold uppercase tracking-widest">Tue</div>
+<div class="py-3 text-center text-[10px] font-bold text-mindful-gold uppercase tracking-widest">Wed</div>
+<div class="py-3 text-center text-[10px] font-bold text-mindful-gold uppercase tracking-widest">Thu</div>
+<div class="py-3 text-center text-[10px] font-bold text-mindful-gold uppercase tracking-widest">Fri</div>
+<div class="py-3 text-center text-[10px] font-bold text-mindful-gold uppercase tracking-widest">Sat</div>
+<div class="py-3 text-center text-[10px] font-bold text-mindful-gold uppercase tracking-widest">Sun</div>
+</div>
+<div class="grid grid-cols-7 flex-1 auto-rows-fr gap-px bg-mindful-bg border-b border-white/5">
+<div class="bg-mindful-surface/30 p-2 text-white/10 min-h-[100px] xl:min-h-0">
+<span class="text-sm font-medium">25</span>
+</div>
+<div class="bg-mindful-surface/30 p-2 text-white/10 min-h-[100px] xl:min-h-0">
+<span class="text-sm font-medium">26</span>
+</div>
+<div class="bg-mindful-surface/30 p-2 text-white/10 min-h-[100px] xl:min-h-0">
+<span class="text-sm font-medium">27</span>
+</div>
+<div class="bg-mindful-surface/30 p-2 text-white/10 min-h-[100px] xl:min-h-0">
+<span class="text-sm font-medium">28</span>
+</div>
+<div class="bg-mindful-surface/30 p-2 text-white/10 min-h-[100px] xl:min-h-0">
+<span class="text-sm font-medium">29</span>
+</div>
+<div class="bg-mindful-surface/30 p-2 text-white/10 min-h-[100px] xl:min-h-0">
+<span class="text-sm font-medium">30</span>
+</div>
+<div class="relative group gold-gradient p-2 min-h-[100px] xl:min-h-0 cursor-pointer hover:brightness-110 transition-all border border-transparent hover:border-white/20">
+<div class="flex justify-between items-start">
+<span class="text-sm font-bold text-white">1</span>
+<div class="w-1.5 h-1.5 rounded-full bg-emerald-300 shadow-sm"></div>
+</div>
+<p class="mt-2 text-[10px] text-white/90 font-medium line-clamp-2 leading-tight">"Morning rain brought clarity..."</p>
+</div>
+<div class="relative group gold-gradient p-2 min-h-[100px] xl:min-h-0 cursor-pointer hover:brightness-110 transition-all border border-transparent hover:border-white/20">
+<div class="flex justify-between items-start">
+<span class="text-sm font-bold text-white">2</span>
+<div class="w-1.5 h-1.5 rounded-full bg-amber-300 shadow-sm"></div>
+</div>
+<p class="mt-2 text-[10px] text-white/90 font-medium line-clamp-2 leading-tight">Weekly structure planning</p>
+</div>
+<div class="relative group bg-mindful-surface hover:bg-mindful-surface/80 p-2 min-h-[100px] xl:min-h-0 cursor-pointer transition-colors border border-transparent hover:border-mindful-gold/20">
+<span class="text-sm font-medium text-mindful-text-muted">3</span>
+</div>
+<div class="relative group gold-gradient p-2 min-h-[100px] xl:min-h-0 cursor-pointer hover:brightness-110 transition-all border border-transparent hover:border-white/20">
+<div class="flex justify-between items-start">
+<span class="text-sm font-bold text-white">4</span>
+<div class="w-1.5 h-1.5 rounded-full bg-rose-300 shadow-sm"></div>
+</div>
+<div class="mt-2 flex items-center gap-1 text-white/90">
+<span class="material-icons text-[12px]">mic</span>
+<span class="text-[10px] font-medium truncate">Audio note</span>
+</div>
+</div>
+<div class="relative group bg-mindful-surface hover:bg-mindful-surface/80 p-2 min-h-[100px] xl:min-h-0 cursor-pointer transition-colors border border-transparent hover:border-mindful-gold/20">
+<span class="text-sm font-medium text-mindful-text-muted">5</span>
+</div>
+<div class="relative group bg-mindful-surface hover:bg-mindful-surface/80 p-2 min-h-[100px] xl:min-h-0 cursor-pointer transition-colors border border-transparent hover:border-mindful-gold/20">
+<span class="text-sm font-medium text-mindful-text-muted">6</span>
+</div>
+<div class="relative group gold-gradient p-2 min-h-[100px] xl:min-h-0 cursor-pointer hover:brightness-110 transition-all border border-transparent hover:border-white/20">
+<div class="flex justify-between items-start">
+<span class="text-sm font-bold text-white">7</span>
+<div class="w-1.5 h-1.5 rounded-full bg-emerald-300 shadow-sm"></div>
+</div>
+<p class="mt-2 text-[10px] text-white/90 font-medium line-clamp-2 leading-tight">Grateful today</p>
+</div>
+<div class="relative group gold-gradient p-2 min-h-[100px] xl:min-h-0 cursor-pointer hover:brightness-110 transition-all border border-transparent hover:border-white/20">
+<div class="flex justify-between items-start">
+<span class="text-sm font-bold text-white">8</span>
+<div class="w-1.5 h-1.5 rounded-full bg-emerald-300 shadow-sm"></div>
+</div>
+<p class="mt-2 text-[10px] text-white/90 font-medium line-clamp-2 leading-tight">Sunday Reset</p>
+</div>
+<div class="relative group bg-mindful-surface hover:bg-mindful-surface/80 p-2 min-h-[100px] xl:min-h-0 cursor-pointer transition-colors border border-transparent hover:border-mindful-gold/20">
+<span class="text-sm font-medium text-mindful-text-muted">9</span>
+</div>
+<div class="relative group bg-mindful-surface hover:bg-mindful-surface/80 p-2 min-h-[100px] xl:min-h-0 cursor-pointer transition-colors border border-transparent hover:border-mindful-gold/20">
+<span class="text-sm font-medium text-mindful-text-muted">10</span>
+</div>
+<div class="relative group gold-gradient p-2 min-h-[100px] xl:min-h-0 cursor-pointer hover:brightness-110 transition-all border border-transparent hover:border-white/20">
+<div class="flex justify-between items-start">
+<span class="text-sm font-bold text-white">11</span>
+<div class="w-1.5 h-1.5 rounded-full bg-amber-300 shadow-sm"></div>
+</div>
+<p class="mt-2 text-[10px] text-white/90 font-medium line-clamp-2 leading-tight">AI Insight generated...</p>
+</div>
+<div class="relative group bg-mindful-surface hover:bg-mindful-surface/80 p-2 min-h-[100px] xl:min-h-0 cursor-pointer transition-colors border border-transparent hover:border-mindful-gold/20">
+<span class="text-sm font-medium text-mindful-text-muted">12</span>
+</div>
+<div class="relative group bg-mindful-surface hover:bg-mindful-surface/80 p-2 min-h-[100px] xl:min-h-0 cursor-pointer transition-colors border border-transparent hover:border-mindful-gold/20">
+<span class="text-sm font-medium text-mindful-text-muted">13</span>
+</div>
+<div class="relative group bg-mindful-surface p-2 min-h-[100px] xl:min-h-0 cursor-pointer ring-1 ring-inset ring-mindful-gold z-10 shadow-[0_0_15px_rgba(212,165,116,0.15)]">
+<div class="flex justify-between items-start">
+<span class="text-sm font-bold text-mindful-gold">14</span>
+<span class="text-[9px] uppercase font-bold text-mindful-gold bg-mindful-gold/10 px-1.5 py-0.5 rounded tracking-wide">Today</span>
+</div>
+<div class="mt-2 flex flex-col items-center justify-center h-12 gap-1 group-hover:scale-105 transition-transform duration-300">
+<div class="h-8 w-8 rounded-full border border-mindful-gold/30 flex items-center justify-center group-hover:border-mindful-gold transition-colors">
+<span class="material-icons text-mindful-gold text-lg">add</span>
+</div>
+</div>
+</div>
+<div class="relative group bg-mindful-surface hover:bg-mindful-surface/80 p-2 min-h-[100px] xl:min-h-0 cursor-pointer transition-colors border border-transparent hover:border-mindful-gold/20">
+<span class="text-sm font-medium text-mindful-text-muted">15</span>
+</div>
+<div class="relative group bg-mindful-surface hover:bg-mindful-surface/80 p-2 min-h-[100px] xl:min-h-0 cursor-pointer transition-colors border border-transparent hover:border-mindful-gold/20">
+<span class="text-sm font-medium text-mindful-text-muted">16</span>
+</div>
+<div class="relative group bg-mindful-surface hover:bg-mindful-surface/80 p-2 min-h-[100px] xl:min-h-0 cursor-pointer transition-colors border border-transparent hover:border-mindful-gold/20">
+<span class="text-sm font-medium text-mindful-text-muted">17</span>
+</div>
+<div class="relative group bg-mindful-surface hover:bg-mindful-surface/80 p-2 min-h-[100px] xl:min-h-0 cursor-pointer transition-colors border border-transparent hover:border-mindful-gold/20">
+<span class="text-sm font-medium text-mindful-text-muted">18</span>
+</div>
+<div class="relative group bg-mindful-surface hover:bg-mindful-surface/80 p-2 min-h-[100px] xl:min-h-0 cursor-pointer transition-colors border border-transparent hover:border-mindful-gold/20">
+<span class="text-sm font-medium text-mindful-text-muted">19</span>
+</div>
+<div class="relative group bg-mindful-surface hover:bg-mindful-surface/80 p-2 min-h-[100px] xl:min-h-0 cursor-pointer transition-colors border border-transparent hover:border-mindful-gold/20">
+<span class="text-sm font-medium text-mindful-text-muted">20</span>
+</div>
+<div class="relative group bg-mindful-surface hover:bg-mindful-surface/80 p-2 min-h-[100px] xl:min-h-0 cursor-pointer transition-colors border border-transparent hover:border-mindful-gold/20">
+<span class="text-sm font-medium text-mindful-text-muted">21</span>
+</div>
+<div class="relative group bg-mindful-surface hover:bg-mindful-surface/80 p-2 min-h-[100px] xl:min-h-0 cursor-pointer transition-colors border border-transparent hover:border-mindful-gold/20">
+<span class="text-sm font-medium text-mindful-text-muted">22</span>
+</div>
+<div class="relative group bg-mindful-surface hover:bg-mindful-surface/80 p-2 min-h-[100px] xl:min-h-0 cursor-pointer transition-colors border border-transparent hover:border-mindful-gold/20">
+<span class="text-sm font-medium text-mindful-text-muted">23</span>
+</div>
+<div class="relative group bg-mindful-surface hover:bg-mindful-surface/80 p-2 min-h-[100px] xl:min-h-0 cursor-pointer transition-colors border border-transparent hover:border-mindful-gold/20">
+<span class="text-sm font-medium text-mindful-text-muted">24</span>
+</div>
+<div class="relative group bg-mindful-surface hover:bg-mindful-surface/80 p-2 min-h-[100px] xl:min-h-0 cursor-pointer transition-colors border border-transparent hover:border-mindful-gold/20">
+<span class="text-sm font-medium text-mindful-text-muted">25</span>
+</div>
+<div class="relative group bg-mindful-surface hover:bg-mindful-surface/80 p-2 min-h-[100px] xl:min-h-0 cursor-pointer transition-colors border border-transparent hover:border-mindful-gold/20">
+<span class="text-sm font-medium text-mindful-text-muted">26</span>
+</div>
+<div class="relative group bg-mindful-surface hover:bg-mindful-surface/80 p-2 min-h-[100px] xl:min-h-0 cursor-pointer transition-colors border border-transparent hover:border-mindful-gold/20">
+<span class="text-sm font-medium text-mindful-text-muted">27</span>
+</div>
+<div class="relative group bg-mindful-surface hover:bg-mindful-surface/80 p-2 min-h-[100px] xl:min-h-0 cursor-pointer transition-colors border border-transparent hover:border-mindful-gold/20">
+<span class="text-sm font-medium text-mindful-text-muted">28</span>
+</div>
+<div class="relative group bg-mindful-surface hover:bg-mindful-surface/80 p-2 min-h-[100px] xl:min-h-0 cursor-pointer transition-colors border border-transparent hover:border-mindful-gold/20">
+<span class="text-sm font-medium text-mindful-text-muted">29</span>
+</div>
+<div class="relative group bg-mindful-surface hover:bg-mindful-surface/80 p-2 min-h-[100px] xl:min-h-0 cursor-pointer transition-colors border border-transparent hover:border-mindful-gold/20">
+<span class="text-sm font-medium text-mindful-text-muted">30</span>
+</div>
+<div class="relative group bg-mindful-surface hover:bg-mindful-surface/80 p-2 min-h-[100px] xl:min-h-0 cursor-pointer transition-colors border border-transparent hover:border-mindful-gold/20">
+<span class="text-sm font-medium text-mindful-text-muted">31</span>
+</div>
+<div class="bg-mindful-surface/30 p-2 text-white/10 min-h-[100px] xl:min-h-0">
+<span class="text-sm font-medium">1</span>
+</div>
+<div class="bg-mindful-surface/30 p-2 text-white/10 min-h-[100px] xl:min-h-0">
+<span class="text-sm font-medium">2</span>
+</div>
+<div class="bg-mindful-surface/30 p-2 text-white/10 min-h-[100px] xl:min-h-0">
+<span class="text-sm font-medium">3</span>
+</div>
+<div class="bg-mindful-surface/30 p-2 text-white/10 min-h-[100px] xl:min-h-0">
+<span class="text-sm font-medium">4</span>
+</div>
+<div class="bg-mindful-surface/30 p-2 text-white/10 min-h-[100px] xl:min-h-0">
+<span class="text-sm font-medium">5</span>
+</div>
+</div>
+</div>
+<div class="xl:w-80 flex flex-col gap-6">
+<div class="bg-mindful-surface rounded-2xl shadow-sm border border-white/5 p-6 flex-shrink-0 relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-24 h-24 bg-mindful-gold/5 rounded-bl-full -mr-4 -mt-4 transition-all group-hover:bg-mindful-gold/10"></div>
+<div class="flex items-center gap-3 mb-4 relative z-10">
+<div class="p-2 rounded-lg bg-mindful-gold/10 text-mindful-gold">
+<span class="material-icons text-xl">lightbulb</span>
+</div>
+<h2 class="text-lg font-bold text-mindful-text">Daily Reflection</h2>
+</div>
+<p class="text-sm text-mindful-text-muted italic mb-6 leading-relaxed relative z-10">"What is one small thing you can do today to make someone else smile?"</p>
+<button class="w-full py-2.5 px-4 bg-mindful-gold/10 hover:bg-mindful-gold/20 text-mindful-gold text-sm font-semibold rounded-lg transition-colors flex items-center justify-center gap-2 relative z-10 border border-mindful-gold/20">
+<span class="material-icons text-sm">edit</span>
+                        Answer Now
+                    </button>
+</div>
+<div class="bg-mindful-surface rounded-2xl shadow-sm border border-white/5 flex flex-col flex-1 overflow-hidden">
+<div class="p-5 border-b border-white/5 bg-white/[0.02]">
+<div class="flex items-center justify-between">
+<h3 class="font-bold text-mindful-text flex items-center gap-2">
+<span class="material-icons text-mindful-gold">event</span>
+                                October 14th
+                            </h3>
+<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-mindful-gold text-mindful-bg">TODAY</span>
+</div>
+<p class="text-xs text-mindful-text-muted mt-2 ml-8">No entries yet</p>
+</div>
+<div class="p-5 flex-1 flex flex-col items-center justify-center text-center">
+<div class="w-16 h-16 bg-white/5 rounded-full flex items-center justify-center mb-4 ring-1 ring-white/10">
+<span class="material-icons text-mindful-text-muted text-3xl">post_add</span>
+</div>
+<p class="text-mindful-text-muted text-sm mb-6 max-w-[200px]">You haven't written anything for this day yet.</p>
+<button class="text-mindful-gold hover:text-white text-sm font-semibold flex items-center gap-2 transition-colors group">
+                            Create Entry 
+                            <span class="material-icons text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-gradient-to-br from-mindful-gold/20 to-mindful-gold/5 rounded-xl p-4 border border-mindful-gold/20 relative overflow-hidden">
+<div class="absolute -right-2 -top-2 text-mindful-gold/10">
+<span class="material-icons text-5xl">local_fire_department</span>
+</div>
+<span class="text-xs text-mindful-gold font-bold uppercase tracking-wide relative z-10">Streak</span>
+<div class="flex items-end gap-1 mt-2 relative z-10">
+<span class="text-3xl font-bold text-mindful-text">3</span>
+<span class="text-xs text-mindful-text-muted mb-1.5">days</span>
+</div>
+</div>
+<div class="bg-mindful-surface rounded-xl p-4 border border-white/5">
+<span class="text-xs text-mindful-text-muted font-bold uppercase tracking-wide">Mood</span>
+<div class="flex items-center gap-2 mt-3">
+<span class="material-icons text-emerald-400 text-2xl">sentiment_satisfied</span>
+<span class="text-sm font-medium text-mindful-text">Good</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<div class="md:hidden fixed bottom-0 left-0 right-0 bg-mindful-surface border-t border-white/5 flex justify-around items-center h-16 z-50 px-2 pb-safe">
+<a class="flex flex-col items-center justify-center w-full h-full text-mindful-text-muted hover:text-mindful-gold" href="#">
+<span class="material-icons text-2xl">dashboard</span>
+<span class="text-[10px] mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center w-full h-full text-mindful-gold" href="#">
+<span class="material-icons text-2xl">calendar_month</span>
+<span class="text-[10px] mt-1">Calendar</span>
+</a>
+<div class="relative -top-6">
+<button class="gold-gradient text-white p-4 rounded-full shadow-lg shadow-mindful-gold/30 flex items-center justify-center hover:scale-105 transition-transform">
+<span class="material-icons">add</span>
+</button>
+</div>
+<a class="flex flex-col items-center justify-center w-full h-full text-mindful-text-muted hover:text-mindful-gold" href="#">
+<span class="material-icons text-2xl">insights</span>
+<span class="text-[10px] mt-1">Insights</span>
+</a>
+<a class="flex flex-col items-center justify-center w-full h-full text-mindful-text-muted hover:text-mindful-gold" href="#">
+<span class="material-icons text-2xl">person</span>
+<span class="text-[10px] mt-1">Profile</span>
+</a>
+</div>
+</body></html>

@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Mindful Insights - Theme Synced</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;500;600;700&amp;family=DM+Sans:wght@400;500;700&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#d4a574",
+                        "primary-dark": "#b88a5c",
+                        "background-dark": "#0a0e1a",
+                        "surface-dark": "#131b2e",
+                        "text-main": "#e8e6e3",
+                        "sidebar-bg": "#0f1523",
+                        "mindful-bg": "#0a0e1a",
+                        "mindful-surface": "#131b2e",
+                        "mindful-text": "#e8e6e3",
+                        "mindful-gold": "#d4a574",
+                    },
+                    fontFamily: {
+                        "display": ["Crimson Pro", "serif"],
+                        "body": ["DM Sans", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "2xl": "2rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0a0e1a;
+            color: #e8e6e3;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0a0e1a;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #1f2937;
+            border-radius: 3px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d4a574;
+        }
+
+        .chart-grid {
+            background-image: linear-gradient(#1f2937 1px, transparent 1px), linear-gradient(90deg, #1f2937 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        .card-glow:hover {
+            box-shadow: 0 0 20px rgba(212, 165, 116, 0.1);
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-dark text-text-main font-display min-h-screen flex flex-col md:flex-row overflow-hidden selection:bg-primary/20 selection:text-primary">
+    <aside
+        class="fixed top-0 left-0 z-40 w-64 h-screen transition-transform -translate-x-full lg:translate-x-0 border-r border-slate-800 bg-sidebar-bg">
+        <div class="h-full px-6 py-8 overflow-y-auto flex flex-col justify-between">
+            <div>
+                <a class="flex items-center mb-10 group" href="#">
+                    <div
+                        class="w-10 h-10 rounded-xl bg-primary/20 flex items-center justify-center mr-3 group-hover:bg-primary/30 transition-colors border border-primary/20">
+                        <span class="material-icons-round text-primary text-2xl">spa</span>
+                    </div>
+                    <span
+                        class="self-center text-2xl font-display font-bold whitespace-nowrap text-text-main tracking-tight">Mindful</span>
+                </a>
+                <ul class="space-y-1 font-medium text-sm">
+                    <li>
+                        <a class="flex items-center p-3 text-slate-400 rounded-lg hover:bg-slate-800 group transition-all duration-200 hover:text-primary"
+                            href="../mindful_home_dashboard/index.html">
+                            <span
+                                class="material-icons-round group-hover:text-primary transition-colors">dashboard</span>
+                            <span class="ml-3">Home</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="flex items-center p-3 text-slate-400 rounded-lg hover:bg-slate-800 group transition-all duration-200 hover:text-primary"
+                            href="../mindful_diary_editor/index.html">
+                            <span class="material-icons-round group-hover:text-primary transition-colors">book</span>
+                            <span class="ml-3">Diary</span>
+                        </a>
+                    </li>
+                    <li class="relative">
+                        <div
+                            class="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-8 rounded-r-full bg-gradient-to-b from-[#d4a574] to-[#a67c52] -ml-6">
+                        </div>
+                        <a class="flex items-center p-3 text-primary bg-primary/10 rounded-lg group"
+                            href="./index.html">
+                            <span class="material-icons-round">insights</span>
+                            <span class="ml-3 font-semibold">Insights</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="flex items-center p-3 text-slate-400 rounded-lg hover:bg-slate-800 group transition-all duration-200 hover:text-primary"
+                            href="../mindful_personal_goals/index.html">
+                            <span
+                                class="material-icons-round group-hover:text-primary transition-colors">track_changes</span>
+                            <span class="ml-3">Goals</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="flex items-center p-3 text-slate-400 rounded-lg hover:bg-slate-800 group transition-all duration-200 hover:text-primary"
+                            href="../mindful_journal_timeline/index.html">
+                            <span
+                                class="material-icons-round group-hover:text-primary transition-colors">calendar_today</span>
+                            <span class="ml-3">Calendar</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            <div class="space-y-4">
+                <div
+                    class="flex items-center p-3 bg-slate-800/50 rounded-xl cursor-pointer hover:bg-slate-800 transition-colors border border-transparent hover:border-slate-700">
+                    <a id="sidebar-profile-img" class="w-10 h-10 overflow-hidden rounded-full border border-primary/30"
+                        href="../settings__look_&_security_1/index.html">
+                        <img alt="User profile photo" class="w-full h-full object-cover"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuB2c-1pMH72l01WzFDO_L22oXbR61tBRZR7VzsiHPrtvkvPaaJ1SQ6zDnYopqMRNSTFpK0SkEZZvo-i4ERskCjeOTNgh67yBdYiPFv4gzAVqYak-F8QYMtJA-Itsqu_VgwZSXjVDp4U_Ac6anLAm8aiDYtmZiZVmi_xb4w_UegS44nTyvag_Drx7vEAMivOIxPDAIULzccEtk3nov4VCq1SIzHdD2QpVa67KGVesEfZ2ywv7xf9HQx3Yv947OfBfNfo6zZmFH8gcTU" />
+                    </a>
+                    <div class="pl-3">
+                        <a id="sidebar-profile-name"
+                            class="text-sm font-semibold text-text-main hover:text-primary transition-colors"
+                            href="../settings__look_&_security_1/index.html">Elena R.</a>
+                        <div class="text-xs text-slate-400">Free Plan</div>
+                    </div>
+                </div>
+                <div
+                    class="flex items-center justify-between px-3 py-2 text-xs text-slate-400 border-t border-slate-800 pt-4">
+                    <span>Appearance</span>
+                    <button
+                        class="w-10 h-6 bg-slate-700 rounded-full flex items-center transition-colors duration-300 focus:outline-none shadow-inner">
+                        <div
+                            class="w-4 h-4 bg-primary rounded-full shadow-md transform translate-x-5 transition-transform duration-300">
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </aside>
+    <main class="flex-1 lg:ml-64 h-screen overflow-y-auto relative pb-24 md:pb-0 scroll-smooth">
+        <header
+            class="px-8 py-8 md:py-10 flex flex-col md:flex-row md:items-center justify-between gap-6 max-w-7xl mx-auto">
+            <div>
+                <h1 class="text-3xl md:text-4xl font-light tracking-tight text-white">
+                    Monthly <span class="font-serif italic text-primary">Patterns</span>
+                </h1>
+                <p class="text-text-muted mt-2 text-sm font-medium tracking-wide uppercase">
+                    Analysis for October 2023
+                </p>
+            </div>
+            <div class="flex items-center gap-4">
+                <div
+                    class="flex items-center bg-surface-card border border-primary/10 rounded-full px-4 py-2 shadow-sm hover:border-primary/30 transition-colors cursor-pointer group">
+                    <span
+                        class="material-icons-round text-primary/70 text-sm mr-2 group-hover:text-primary transition-colors">date_range</span>
+                    <span class="text-sm font-medium text-text-main">Oct 1 - Oct 31</span>
+                    <span
+                        class="material-icons-round text-text-muted text-sm ml-2 group-hover:text-white transition-colors">expand_more</span>
+                </div>
+                <button
+                    class="w-10 h-10 rounded-full border border-primary/10 bg-surface-card flex items-center justify-center hover:bg-primary/10 hover:border-primary/30 transition-all text-text-muted hover:text-primary">
+                    <span class="material-icons-round">notifications_none</span>
+                </button>
+            </div>
+        </header>
+        <div class="px-6 md:px-8 pb-12 max-w-7xl mx-auto">
+            <div
+                class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 h-auto lg:h-[calc(100vh-200px)] min-h-[600px]">
+                <article id="emotional-trajectory-card"
+                    class="flex flex-col h-full bg-surface-card rounded-2xl p-6 md:p-8 shadow-lg border border-primary/10 relative overflow-hidden group hover:border-primary/30 transition-all duration-500 card-glow cursor-pointer">
+                    <div
+                        class="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 pointer-events-none">
+                    </div>
+                    <div class="flex justify-between items-start mb-6 z-10">
+                        <div class="flex items-center gap-3">
+                            <div
+                                class="w-10 h-10 rounded-lg bg-surface-dark border border-white/5 flex items-center justify-center text-primary shadow-inner">
+                                <span class="material-icons-round text-xl">ssid_chart</span>
+                            </div>
+                            <div>
+                                <h2 class="text-lg font-semibold text-white mb-0.5">Emotional Trajectory</h2>
+                                <p class="text-xs text-text-muted">Daily mood visualization</p>
+                            </div>
+                        </div>
+                        <button class="text-text-muted hover:text-white transition-colors">
+                            <span class="material-icons-round">open_in_full</span>
+                        </button>
+                    </div>
+                    <div
+                        class="flex-1 w-full relative mb-6 chart-grid rounded-xl border border-dashed border-white/5 bg-surface-dark/50 pointer-events-none">
+                        <svg class="absolute inset-0 w-full h-full p-4" preserveAspectRatio="none"
+                            viewBox="0 0 300 200">
+                            <defs>
+                                <linearGradient id="gradientStroke" x1="0%" x2="100%" y1="0%" y2="0%">
+                                    <stop offset="0%" style="stop-color:#d4a574;stop-opacity:0.4"></stop>
+                                    <stop offset="50%" style="stop-color:#d4a574;stop-opacity:1"></stop>
+                                    <stop offset="100%" style="stop-color:#d4a574;stop-opacity:0.4"></stop>
+                                </linearGradient>
+                                <linearGradient id="gradientFill" x1="0%" x2="0%" y1="0%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#d4a574;stop-opacity:0.2"></stop>
+                                    <stop offset="100%" style="stop-color:#d4a574;stop-opacity:0"></stop>
+                                </linearGradient>
+                            </defs>
+                            <path class="drop-shadow-lg"
+                                d="M0,150 C20,140 40,160 60,130 C80,100 100,110 120,80 C140,50 160,90 180,70 C200,50 220,60 240,40 C260,20 280,30 300,50"
+                                fill="url(#gradientFill)" stroke="url(#gradientStroke)" stroke-dasharray="0"
+                                stroke-linecap="round" stroke-width="2"></path>
+                            <circle class="fill-surface-dark stroke-primary stroke-2" cx="60" cy="130" r="4"></circle>
+                            <circle class="fill-surface-dark stroke-primary stroke-2" cx="120" cy="80" r="4"></circle>
+                            <circle class="fill-surface-dark stroke-primary stroke-2" cx="180" cy="70" r="4"></circle>
+                            <circle class="fill-primary stroke-primary/30 stroke-[4]" cx="240" cy="40" r="5"></circle>
+                        </svg>
+                        <div
+                            class="absolute top-[15%] right-[15%] bg-surface-dark/90 border border-primary/20 px-3 py-1.5 rounded-lg shadow-xl text-xs backdrop-blur-md animate-pulse">
+                            <span class="text-primary font-bold">Oct 24</span>
+                            <span class="block text-text-muted text-[10px]">Peak Flow</span>
+                        </div>
+                    </div>
+                    <div class="mt-auto z-10">
+                        <div
+                            class="flex items-center gap-3 mb-4 bg-surface-dark/50 p-3 rounded-xl border border-white/5">
+                            <div
+                                class="h-8 w-8 rounded-full bg-emerald-500/10 flex items-center justify-center text-emerald-400">
+                                <span class="material-icons-round text-sm">trending_up</span>
+                            </div>
+                            <div>
+                                <div class="text-sm font-bold text-white flex items-center gap-2">Stability +12% <span
+                                        class="text-[10px] font-normal text-text-muted bg-white/5 px-1.5 rounded">MoM</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex gap-4 border-t border-white/5 pt-4">
+                            <div class="flex items-center gap-2">
+                                <span
+                                    class="w-1.5 h-1.5 rounded-full bg-primary shadow-[0_0_8px_rgba(212,165,116,0.6)]"></span>
+                                <span class="text-xs text-text-muted">Highs</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-slate-600"></span>
+                                <span class="text-xs text-text-muted">Lows</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Modal for Expanded Chart -->
+                <div id="chart-modal"
+                    class="fixed inset-0 z-50 hidden flex items-center justify-center bg-black/80 backdrop-blur-sm opacity-0 transition-opacity duration-300">
+                    <div class="bg-surface-card w-full max-w-6xl h-[650px] rounded-3xl border border-primary/20 shadow-2xl relative flex flex-col transform scale-95 transition-transform duration-300 overflow-hidden mx-4"
+                        onclick="event.stopPropagation()">
+                        <!-- Modal Header -->
+                        <div
+                            class="flex items-center justify-between px-6 py-4 border-b border-white/5 bg-surface-dark/50">
+                            <div>
+                                <h2 class="text-lg font-display font-bold text-white">Emotional Trajectory: Detailed
+                                    View</h2>
+                                <p class="text-xs text-text-muted">Correlation with activities and sleep</p>
+                            </div>
+                            <button id="close-modal"
+                                class="p-2 hover:bg-white/10 rounded-full transition-colors text-text-muted hover:text-white">
+                                <span class="material-icons-round text-xl">close</span>
+                            </button>
+                        </div>
+
+                        <!-- Modal Content (Expanded Chart) -->
+                        <div class="flex-1 p-6 bg-surface-dark/30 relative chart-grid">
+                            <!-- We will inject a larger SVG here via JS or just have it static for now -->
+                            <svg class="w-full h-full" preserveAspectRatio="none" viewBox="0 0 800 400">
+                                <defs>
+                                    <linearGradient id="gradientStrokeBig" x1="0%" x2="100%" y1="0%" y2="0%">
+                                        <stop offset="0%" style="stop-color:#d4a574;stop-opacity:0.4"></stop>
+                                        <stop offset="50%" style="stop-color:#d4a574;stop-opacity:1"></stop>
+                                        <stop offset="100%" style="stop-color:#d4a574;stop-opacity:0.4"></stop>
+                                    </linearGradient>
+                                    <linearGradient id="gradientFillBig" x1="0%" x2="0%" y1="0%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#d4a574;stop-opacity:0.15"></stop>
+                                        <stop offset="100%" style="stop-color:#d4a574;stop-opacity:0"></stop>
+                                    </linearGradient>
+                                </defs>
+                                <!-- Smoother, more detailed path for the big view -->
+                                <path class="drop-shadow-2xl"
+                                    d="M0,300 C50,280 100,320 150,250 C200,180 250,200 300,150 C350,100 400,180 450,140 C500,100 550,120 600,80 C650,40 700,60 750,100 L800,120 L800,400 L0,400 Z"
+                                    fill="url(#gradientFillBig)" stroke="none"></path>
+                                <path class="drop-shadow-2xl"
+                                    d="M0,300 C50,280 100,320 150,250 C200,180 250,200 300,150 C350,100 400,180 450,140 C500,100 550,120 600,80 C650,40 700,60 750,100 L800,120"
+                                    fill="none" stroke="url(#gradientStrokeBig)" stroke-width="3"
+                                    stroke-linecap="round"></path>
+
+                                <!-- Data Points -->
+                                <circle class="fill-surface-dark stroke-primary stroke-2" cx="150" cy="250" r="6">
+                                </circle>
+                                <circle class="fill-surface-dark stroke-primary stroke-2" cx="300" cy="150" r="6">
+                                </circle>
+                                <circle class="fill-surface-dark stroke-primary stroke-2" cx="450" cy="140" r="6">
+                                </circle>
+                                <circle class="fill-primary stroke-primary/30 stroke-[6]" cx="600" cy="80" r="8">
+                                </circle>
+
+                                <!-- Annotations -->
+                                <text x="600" y="50" fill="#d4a574" font-family="DM Sans" font-size="14"
+                                    font-weight="bold" text-anchor="middle">Peak Clarity</text>
+                                <text x="150" y="280" fill="#64748b" font-family="DM Sans" font-size="12"
+                                    text-anchor="middle">Heavy Workload</text>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+                <article
+                    class="flex flex-col h-full bg-surface-card rounded-2xl p-1 shadow-lg border border-primary/20 relative overflow-hidden ring-1 ring-primary/5 card-glow">
+                    <div class="p-6 md:p-8 pb-0">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div
+                                class="w-10 h-10 rounded-lg bg-gradient-to-br from-primary to-orange-900 flex items-center justify-center shadow-lg shadow-primary/20 border border-white/10">
+                                <span class="material-icons-round text-white text-lg">auto_awesome</span>
+                            </div>
+                            <div>
+                                <h2 class="text-lg font-semibold text-white mb-0.5">AI Reflections</h2>
+                                <p class="text-xs text-text-muted">Pattern Recognition</p>
+                            </div>
+                        </div>
+                        <div
+                            class="flex items-center gap-2 mb-6 bg-surface-dark/80 w-fit px-3 py-1 rounded-full border border-primary/10">
+                            <span class="material-icons-round text-primary text-[12px]">lock</span>
+                            <span class="text-[10px] font-medium text-text-muted uppercase tracking-wide">Processed
+                                On-Device</span>
+                        </div>
+                    </div>
+                    <div class="flex-1 overflow-y-auto px-6 md:px-8 custom-scrollbar">
+                        <ul class="space-y-6">
+                            <li class="relative pl-6 border-l border-primary/30">
+                                <span
+                                    class="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-surface-card border-2 border-primary shadow-[0_0_10px_rgba(212,165,116,0.5)]"></span>
+                                <p class="text-sm text-text-main leading-relaxed">
+                                    You’ve mentioned <strong class="text-primary font-medium">'gratitude'</strong> 4
+                                    times this week, often linked to family interactions.
+                                </p>
+                            </li>
+                            <li class="relative pl-6 border-l border-white/5">
+                                <span
+                                    class="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-surface-card border-2 border-slate-600"></span>
+                                <p class="text-sm text-text-muted leading-relaxed">
+                                    There is a strong correlation between your <strong class="text-white">morning
+                                        runs</strong> and higher energy levels reported in evening entries.
+                                </p>
+                            </li>
+                            <li class="relative pl-6 border-l border-white/5">
+                                <span
+                                    class="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-surface-card border-2 border-slate-600"></span>
+                                <p class="text-sm text-text-muted leading-relaxed">
+                                    Sleep quality seems to be a recurring theme on <strong
+                                        class="text-white">Thursdays</strong>. Consider reviewing your mid-week routine.
+                                </p>
+                            </li>
+                            <li class="relative pl-6 border-l border-white/5">
+                                <span
+                                    class="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-surface-card border-2 border-slate-600"></span>
+                                <p class="text-sm text-text-muted leading-relaxed">
+                                    Keywords related to <strong class="text-white">"Creativity"</strong> peaked during
+                                    the weekend.
+                                </p>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="p-6 md:p-8 mt-auto bg-gradient-to-t from-surface-dark to-transparent pt-8">
+                        <button id="btn-generate-trends"
+                            class="w-full group relative flex items-center justify-center gap-2 py-3 px-6 bg-primary text-background-dark font-bold rounded-xl overflow-hidden shadow-[0_0_15px_rgba(212,165,116,0.3)] hover:shadow-[0_0_25px_rgba(212,165,116,0.5)] transition-all duration-300">
+                            <div
+                                class="absolute inset-0 w-full h-full bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                            </div>
+                            <span
+                                class="material-icons-round relative z-10 transition-transform group-hover:rotate-180 text-xl">sync</span>
+                            <span class="relative z-10 text-sm tracking-wide">Generate Trend Analysis</span>
+                        </button>
+                    </div>
+                </article>
+                <article
+                    class="flex flex-col h-full bg-surface-card rounded-2xl p-6 md:p-8 shadow-lg border border-primary/10 relative card-glow group hover:border-primary/30 transition-all duration-500">
+                    <div class="flex justify-between items-start mb-8">
+                        <div class="flex items-center gap-3">
+                            <div
+                                class="w-10 h-10 rounded-lg bg-surface-dark border border-white/5 flex items-center justify-center text-primary shadow-inner">
+                                <span class="material-icons-round text-xl">pie_chart</span>
+                            </div>
+                            <div>
+                                <h2 class="text-lg font-semibold text-white mb-0.5">Dominant Feelings</h2>
+                                <p class="text-xs text-text-muted">Emotional distribution</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex-1 flex flex-col justify-center gap-8 px-2">
+                        <div class="group/stat">
+                            <div class="flex justify-between items-end mb-3">
+                                <div class="flex items-center gap-3">
+                                    <div
+                                        class="w-8 h-8 rounded bg-emerald-500/10 flex items-center justify-center text-emerald-400 border border-emerald-500/20 group-hover/stat:scale-110 transition-transform duration-300">
+                                        <span class="material-icons-round text-sm">spa</span>
+                                    </div>
+                                    <div>
+                                        <h3
+                                            class="text-sm font-bold text-white group-hover/stat:text-emerald-400 transition-colors">
+                                            Calm</h3>
+                                        <span class="text-[10px] text-text-muted">12 entries</span>
+                                    </div>
+                                </div>
+                                <span class="text-lg font-bold text-emerald-400 font-mono">45%</span>
+                            </div>
+                            <div
+                                class="h-1.5 w-full bg-surface-dark rounded-full overflow-hidden border border-white/5">
+                                <div
+                                    class="h-full bg-emerald-500 w-[45%] rounded-full relative overflow-hidden shadow-[0_0_10px_rgba(16,185,129,0.4)]">
+                                    <div
+                                        class="absolute inset-0 bg-white/20 w-full h-full animate-[shimmer_2s_infinite]">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="group/stat">
+                            <div class="flex justify-between items-end mb-3">
+                                <div class="flex items-center gap-3">
+                                    <div
+                                        class="w-8 h-8 rounded bg-orange-500/10 flex items-center justify-center text-orange-400 border border-orange-500/20 group-hover/stat:scale-110 transition-transform duration-300">
+                                        <span class="material-icons-round text-sm">psychology</span>
+                                    </div>
+                                    <div>
+                                        <h3
+                                            class="text-sm font-bold text-white group-hover/stat:text-orange-400 transition-colors">
+                                            Anxious</h3>
+                                        <span class="text-[10px] text-text-muted">5 entries</span>
+                                    </div>
+                                </div>
+                                <span class="text-lg font-bold text-orange-400 font-mono">20%</span>
+                            </div>
+                            <div
+                                class="h-1.5 w-full bg-surface-dark rounded-full overflow-hidden border border-white/5">
+                                <div
+                                    class="h-full bg-orange-500 w-[20%] rounded-full shadow-[0_0_10px_rgba(249,115,22,0.4)]">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="group/stat">
+                            <div class="flex justify-between items-end mb-3">
+                                <div class="flex items-center gap-3">
+                                    <div
+                                        class="w-8 h-8 rounded bg-primary/10 flex items-center justify-center text-primary border border-primary/20 group-hover/stat:scale-110 transition-transform duration-300">
+                                        <span class="material-icons-round text-sm">lightbulb</span>
+                                    </div>
+                                    <div>
+                                        <h3
+                                            class="text-sm font-bold text-white group-hover/stat:text-primary transition-colors">
+                                            Inspired</h3>
+                                        <span class="text-[10px] text-text-muted">4 entries</span>
+                                    </div>
+                                </div>
+                                <span class="text-lg font-bold text-primary font-mono">15%</span>
+                            </div>
+                            <div
+                                class="h-1.5 w-full bg-surface-dark rounded-full overflow-hidden border border-white/5">
+                                <div
+                                    class="h-full bg-primary w-[15%] rounded-full shadow-[0_0_10px_rgba(212,165,116,0.4)]">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div
+                        class="mt-8 pt-6 border-t border-white/5 flex items-center gap-6 bg-surface-dark/30 -mx-6 -mb-6 p-6 rounded-b-2xl">
+                        <div class="relative w-16 h-16 shrink-0">
+                            <svg class="w-full h-full rotate-[-90deg]" viewBox="0 0 36 36">
+                                <path class="text-surface-dark"
+                                    d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                                    fill="none" stroke="currentColor" stroke-width="4"></path>
+                                <path class="text-emerald-500"
+                                    d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                                    fill="none" stroke="currentColor" stroke-dasharray="45, 100" stroke-linecap="round"
+                                    stroke-width="4"></path>
+                                <path class="text-orange-500"
+                                    d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                                    fill="none" stroke="currentColor" stroke-dasharray="20, 100" stroke-dashoffset="-45"
+                                    stroke-linecap="round" stroke-width="4"></path>
+                                <path class="text-primary"
+                                    d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                                    fill="none" stroke="currentColor" stroke-dasharray="15, 100" stroke-dashoffset="-65"
+                                    stroke-linecap="round" stroke-width="4"></path>
+                            </svg>
+                            <div
+                                class="absolute inset-0 flex items-center justify-center text-[10px] font-bold text-text-muted">
+                                TOTAL</div>
+                        </div>
+                        <p class="text-xs text-text-muted leading-relaxed">
+                            Your emotional diversity score is <span class="text-primary">high</span> this month. A good
+                            balance of energy and rest.
+                        </p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </main>
+    <script>
+        const styleSheet = document.createElement("style");
+        styleSheet.innerText = `
+            @keyframes shimmer {
+                0% { transform: translateX(-100%); }
+                100% { transform: translateX(100%); }
+            }
+        `;
+        document.head.appendChild(styleSheet);
+        document.head.appendChild(styleSheet);
+    </script>
+    <script src="../common/diary_data.js"></script>
+    <script src="script.js"></script>
+
+</body>
+
+</html>

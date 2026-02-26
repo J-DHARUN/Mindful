@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Mindful Goals - Theme Synced</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;500;600;700&amp;family=DM+Sans:wght@400;500;700&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#d4a574",
+                        "primary-dark": "#b88a5c",
+                        "background-dark": "#0a0e1a",
+                        "surface-dark": "#131b2e",
+                        "text-main": "#e8e6e3",
+                        "sidebar-bg": "#0f1523",
+                        "mindful-bg": "#0a0e1a",
+                        "mindful-surface": "#131b2e",
+                        "mindful-card": "#131b2e", // Mapped to surface-dark
+                        "mindful-text": "#e8e6e3",
+                        "mindful-muted": "#9ca3af",
+                        "mindful-accent": "#d4a574",
+                        "mindful-accent-dark": "#b88a5c",
+                        "mindful-bronze": "#8c6b4a",
+                        "mindful-border": "rgba(232, 230, 227, 0.08)",
+                        "mindful-gold": "#d4a574",
+                    },
+                    fontFamily: {
+                        "display": ["Crimson Pro", "serif"],
+                        "body": ["DM Sans", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "2xl": "2rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet" />
+    <style>
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0a0e1a;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #151a25;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d4a574;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-mindful-bg text-mindful-text font-display antialiased min-h-screen flex selection:bg-mindful-accent selection:text-white overflow-hidden">
+    <aside
+        class="fixed top-0 left-0 z-40 w-64 h-screen transition-transform -translate-x-full lg:translate-x-0 border-r border-slate-800 bg-sidebar-bg">
+        <div class="h-full px-6 py-8 overflow-y-auto flex flex-col justify-between">
+            <div>
+                <a class="flex items-center mb-10 group" href="#">
+                    <div
+                        class="w-10 h-10 rounded-xl bg-primary/20 flex items-center justify-center mr-3 group-hover:bg-primary/30 transition-colors border border-primary/20">
+                        <span class="material-icons-round text-primary text-2xl">spa</span>
+                    </div>
+                    <span
+                        class="self-center text-2xl font-display font-bold whitespace-nowrap text-text-main tracking-tight">Mindful</span>
+                </a>
+                <ul class="space-y-1 font-medium text-sm">
+                    <li>
+                        <a class="flex items-center p-3 text-slate-400 rounded-lg hover:bg-slate-800 group transition-all duration-200 hover:text-primary"
+                            href="../mindful_home_dashboard/index.html">
+                            <span
+                                class="material-icons-round group-hover:text-primary transition-colors">dashboard</span>
+                            <span class="ml-3">Home</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="flex items-center p-3 text-slate-400 rounded-lg hover:bg-slate-800 group transition-all duration-200 hover:text-primary"
+                            href="../mindful_diary_editor/index.html">
+                            <span class="material-icons-round group-hover:text-primary transition-colors">book</span>
+                            <span class="ml-3">Diary</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="flex items-center p-3 text-slate-400 rounded-lg hover:bg-slate-800 group transition-all duration-200 hover:text-primary"
+                            href="../mindful_insights_&_patterns/index.html">
+                            <span
+                                class="material-icons-round group-hover:text-primary transition-colors">insights</span>
+                            <span class="ml-3">Insights</span>
+                        </a>
+                    </li>
+                    <li class="relative">
+                        <div
+                            class="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-8 rounded-r-full bg-gradient-to-b from-[#d4a574] to-[#a67c52] -ml-6">
+                        </div>
+                        <a class="flex items-center p-3 text-primary bg-primary/10 rounded-lg group"
+                            href="./index.html">
+                            <span class="material-icons-round">track_changes</span>
+                            <span class="ml-3 font-semibold">Goals</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="flex items-center p-3 text-slate-400 rounded-lg hover:bg-slate-800 group transition-all duration-200 hover:text-primary"
+                            href="../mindful_journal_timeline/index.html">
+                            <span
+                                class="material-icons-round group-hover:text-primary transition-colors">calendar_today</span>
+                            <span class="ml-3">Calendar</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            <div class="space-y-4">
+                <div
+                    class="flex items-center p-3 bg-slate-800/50 rounded-xl cursor-pointer hover:bg-slate-800 transition-colors border border-transparent hover:border-slate-700">
+                    <a id="sidebar-profile-img" class="w-10 h-10 overflow-hidden rounded-full border border-primary/30"
+                        href="../settings__look_&_security_1/index.html">
+                        <img alt="User profile photo" class="w-full h-full object-cover"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuB2c-1pMH72l01WzFDO_L22oXbR61tBRZR7VzsiHPrtvkvPaaJ1SQ6zDnYopqMRNSTFpK0SkEZZvo-i4ERskCjeOTNgh67yBdYiPFv4gzAVqYak-F8QYMtJA-Itsqu_VgwZSXjVDp4U_Ac6anLAm8aiDYtmZiZVmi_xb4w_UegS44nTyvag_Drx7vEAMivOIxPDAIULzccEtk3nov4VCq1SIzHdD2QpVa67KGVesEfZ2ywv7xf9HQx3Yv947OfBfNfo6zZmFH8gcTU" />
+                    </a>
+                    <div class="pl-3">
+                        <a id="sidebar-profile-name"
+                            class="text-sm font-semibold text-text-main hover:text-primary transition-colors"
+                            href="../settings__look_&_security_1/index.html">Elena R.</a>
+                        <div class="text-xs text-slate-400">Free Plan</div>
+                    </div>
+                </div>
+                <div class="text-xs text-slate-400">Free Plan</div>
+            </div>
+        </div>
+        </div>
+        </div>
+    </aside>
+    <main class="flex-1 lg:ml-64 h-screen overflow-y-auto bg-background-dark relative">
+        <div
+            class="absolute top-0 left-0 w-full h-96 bg-gradient-to-b from-mindful-accent/5 to-transparent pointer-events-none z-0">
+        </div>
+        <div class="max-w-7xl mx-auto px-6 py-10 relative z-10">
+            <header class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                <div>
+                    <div class="flex items-center gap-3 text-mindful-accent mb-2">
+                        <span class="material-icons-round text-lg">calendar_today</span>
+                        <span class="text-sm font-semibold tracking-wide uppercase opacity-80">October 2023</span>
+                    </div>
+                    <h1 class="text-4xl md:text-5xl font-serif text-mindful-text mb-3">My Aspirations</h1>
+                    <p class="text-mindful-text/60 max-w-lg text-lg font-light leading-relaxed">
+                        "The journey of a thousand miles begins with a single step." Reflect on your progress and keep
+                        moving forward.
+                    </p>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div class="flex -space-x-3">
+                        <button id="ai-open-btn" onclick="openAIModal()"
+                            class="w-10 h-10 rounded-full border-2 border-mindful-bg bg-mindful-accent/20 flex items-center justify-center text-mindful-accent text-xs font-bold hover:bg-mindful-accent/40 transition-colors"
+                            title="Ask AI Coach">AI</button>
+                    </div>
+                    <button
+                        class="flex items-center gap-2 bg-mindful-card hover:bg-mindful-accent/20 text-mindful-text px-5 py-3 rounded-lg border border-mindful-border transition-all shadow-sm">
+                        <span class="material-icons-round text-mindful-accent">filter_list</span>
+                        <span>Filter</span>
+                    </button>
+                    <!-- Header Add Button -->
+                    <button onclick="openAddModal()"
+                        class="bg-mindful-accent hover:bg-mindful-accent-dark text-white p-3 rounded-lg shadow-lg shadow-mindful-accent/20 transition-all active:scale-95">
+                        <span class="material-icons-round">add</span>
+                    </button>
+                </div>
+            </header>
+            <!-- Dynamic Goals Grid -->
+            <div id="goals-container" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+                <!-- Content injected by script.js -->
+            </div>
+
+            <div class="mt-20 border-t border-mindful-border pt-8 pb-12 text-center">
+                <p class="font-serif italic text-mindful-text/40 text-lg">"What you get by achieving your goals is not
+                    as important as what you become by achieving your goals."</p>
+                <p class="text-mindful-accent text-xs mt-2 uppercase tracking-widest font-bold opacity-70">— Henry David
+                    Thoreau</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- AI Assistant Modal -->
+    <div id="ai-assistant-modal"
+        class="fixed inset-0 z-50 hidden flex items-center justify-center bg-black/80 backdrop-blur-sm opacity-0 transition-opacity duration-300">
+        <div
+            class="bg-surface-dark w-full max-w-2xl rounded-2xl border border-mindful-border shadow-2xl transform scale-95 transition-transform duration-300 overflow-hidden mx-4 flex flex-col max-h-[80vh]">
+            <div class="px-6 py-4 border-b border-mindful-border flex justify-between items-center bg-sidebar-bg">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-lg bg-mindful-accent/20 flex items-center justify-center">
+                        <span class="material-icons-round text-mindful-accent">psychology</span>
+                    </div>
+                    <h3 class="text-xl font-serif text-mindful-text">AI Coach</h3>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button id="ai-fullscreen-btn" title="Toggle Fullscreen"
+                        class="text-mindful-text/40 hover:text-mindful-accent transition-colors p-2 rounded-lg hover:bg-mindful-bg">
+                        <span class="material-icons-round">open_in_full</span>
+                    </button>
+                    <button id="ai-delete-chat-btn" title="Clear Chat"
+                        class="text-mindful-text/40 hover:text-red-400 transition-colors p-2 rounded-lg hover:bg-mindful-bg">
+                        <span class="material-icons-round">delete_outline</span>
+                    </button>
+                    <button onclick="closeAIModal()"
+                        class="text-mindful-text/40 hover:text-mindful-text transition-colors p-2 rounded-lg hover:bg-mindful-bg">
+                        <span class="material-icons-round">close</span>
+                    </button>
+                </div>
+            </div>
+
+            <div id="ai-chat-history" class="p-6 overflow-y-auto flex-1 space-y-4">
+                <!-- Chat messages will appear here -->
+                <div class="flex gap-4">
+                    <div
+                        class="w-8 h-8 rounded-full bg-mindful-accent/10 flex-shrink-0 flex items-center justify-center">
+                        <span class="material-icons-round text-sm text-mindful-accent">smart_toy</span>
+                    </div>
+                    <div
+                        class="bg-mindful-card border border-mindful-border rounded-2xl rounded-tl-none p-4 text-mindful-text/80 text-sm leading-relaxed">
+                        Hello! I'm your AI Coach. I can help you brainstorm goals, break them down into steps, or find
+                        motivation. What's on your mind?
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-4 border-t border-mindful-border bg-sidebar-bg">
+                <form id="ai-chat-form" class="flex gap-2 items-center">
+                    <input type="text" id="ai-user-input" placeholder="Ask for advice..." autocomplete="off"
+                        class="flex-1 bg-mindful-bg border border-mindful-border rounded-xl px-4 py-3 text-mindful-text focus:outline-none focus:border-mindful-accent focus:ring-1 focus:ring-mindful-accent transition-all placeholder:text-mindful-text/20">
+                    <button type="submit"
+                        class="bg-mindful-accent hover:bg-mindful-accent-dark text-white p-3 rounded-xl transition-colors disabled:opacity-50 shadow-lg shadow-mindful-accent/20 flex-shrink-0 cursor-pointer">
+                        <span class="material-icons-round">send</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Goal Modal -->
+    <div id="add-goal-modal"
+        class="fixed inset-0 z-50 hidden flex items-center justify-center bg-black/80 backdrop-blur-sm opacity-0 transition-opacity duration-300">
+        <div
+            class="bg-surface-dark w-full max-w-lg rounded-2xl border border-mindful-border shadow-2xl transform scale-95 transition-transform duration-300 overflow-hidden mx-4">
+            <div class="px-6 py-4 border-b border-mindful-border flex justify-between items-center bg-sidebar-bg">
+                <h3 class="text-xl font-serif text-mindful-text">New Aspiration</h3>
+                <button onclick="closeAddModal()"
+                    class="text-mindful-text/40 hover:text-mindful-text transition-colors">
+                    <span class="material-icons-round">close</span>
+                </button>
+            </div>
+            <form id="add-goal-form" class="p-6 space-y-4">
+                <div>
+                    <label
+                        class="block text-xs font-bold text-mindful-text/60 uppercase tracking-wider mb-1">Title</label>
+                    <input type="text" name="title" required placeholder="e.g. Read 12 Books"
+                        class="w-full bg-mindful-bg border border-mindful-border rounded-lg px-4 py-2 text-mindful-text focus:outline-none focus:border-mindful-accent focus:ring-1 focus:ring-mindful-accent transition-all placeholder:text-mindful-text/20">
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label
+                            class="block text-xs font-bold text-mindful-text/60 uppercase tracking-wider mb-1">Category</label>
+                        <select name="category"
+                            class="w-full bg-mindful-bg border border-mindful-border rounded-lg px-4 py-2 text-mindful-text focus:outline-none focus:border-mindful-accent">
+                            <option value="Wellness">Wellness</option>
+                            <option value="Fitness">Fitness</option>
+                            <option value="Skill">Skill</option>
+                            <option value="Reading">Reading</option>
+                            <option value="Finance">Finance</option>
+                            <option value="Career">Career</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label
+                            class="block text-xs font-bold text-mindful-text/60 uppercase tracking-wider mb-1">Icon</label>
+                        <select name="icon"
+                            class="w-full bg-mindful-bg border border-mindful-border rounded-lg px-4 py-2 text-mindful-text focus:outline-none focus:border-mindful-accent font-material-icons">
+                            <option value="star">star</option>
+                            <option value="self_improvement">self_improvement</option>
+                            <option value="directions_run">directions_run</option>
+                            <option value="menu_book">menu_book</option>
+                            <option value="savings">savings</option>
+                            <option value="work">work</option>
+                            <option value="palette">palette</option>
+                            <option value="fitness_center">fitness_center</option>
+                            <option value="laptop_mac">laptop_mac</option>
+                            <option value="language">language</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-mindful-text/60 uppercase tracking-wider mb-1">Goal
+                        Type</label>
+                    <div class="grid grid-cols-3 gap-2">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="type" value="numeric" class="peer sr-only" checked
+                                onchange="toggleGoalInputs()">
+                            <div
+                                class="text-center p-2 rounded-lg border border-mindful-border peer-checked:bg-mindful-accent peer-checked:text-background-dark peer-checked:border-mindful-accent hover:bg-white/5 transition-all">
+                                <span class="material-icons-round text-lg block mb-1">onetwothree</span>
+                                <span class="text-xs font-bold">Numeric</span>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="type" value="habit" class="peer sr-only"
+                                onchange="toggleGoalInputs()">
+                            <div
+                                class="text-center p-2 rounded-lg border border-mindful-border peer-checked:bg-mindful-accent peer-checked:text-background-dark peer-checked:border-mindful-accent hover:bg-white/5 transition-all">
+                                <span class="material-icons-round text-lg block mb-1">repeat</span>
+                                <span class="text-xs font-bold">Habit</span>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="type" value="deadline" class="peer sr-only"
+                                onchange="toggleGoalInputs()">
+                            <div
+                                class="text-center p-2 rounded-lg border border-mindful-border peer-checked:bg-mindful-accent peer-checked:text-background-dark peer-checked:border-mindful-accent hover:bg-white/5 transition-all">
+                                <span class="material-icons-round text-lg block mb-1">event</span>
+                                <span class="text-xs font-bold">Deadline</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Numeric Inputs -->
+                <div id="input-numeric" class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-mindful-text/60 uppercase tracking-wider mb-1">Target
+                            Value</label>
+                        <input type="number" name="targetValue" placeholder="e.g. 100"
+                            class="w-full bg-mindful-bg border border-mindful-border rounded-lg px-4 py-2 text-mindful-text focus:outline-none focus:border-mindful-accent transition-all placeholder:text-mindful-text/20">
+                    </div>
+                    <div>
+                        <label
+                            class="block text-xs font-bold text-mindful-text/60 uppercase tracking-wider mb-1">Unit</label>
+                        <input type="text" name="unit" placeholder="e.g. Books, Miles"
+                            class="w-full bg-mindful-bg border border-mindful-border rounded-lg px-4 py-2 text-mindful-text focus:outline-none focus:border-mindful-accent transition-all placeholder:text-mindful-text/20">
+                    </div>
+                </div>
+
+                <!-- Deadline Inputs -->
+                <div id="input-deadline" class="hidden">
+                    <label class="block text-xs font-bold text-mindful-text/60 uppercase tracking-wider mb-1">Target
+                        Date</label>
+                    <input type="date" name="deadline"
+                        class="w-full bg-mindful-bg border border-mindful-border rounded-lg px-4 py-2 text-mindful-text focus:outline-none focus:border-mindful-accent transition-all [color-scheme:dark]">
+                </div>
+
+                <!-- Habit Inputs (Visual only) -->
+                <div id="input-habit"
+                    class="hidden text-xs text-mindful-text/40 italic p-2 bg-white/5 rounded-lg border border-mindful-border">
+                    <span class="material-icons-round text-sm align-middle mr-1">info</span>
+                    Habits track your daily streaks.
+                </div>
+
+                <div>
+                    <label
+                        class="block text-xs font-bold text-mindful-text/60 uppercase tracking-wider mb-1">Description</label>
+                    <textarea name="description" rows="2" placeholder="Why is this important?"
+                        class="w-full bg-mindful-bg border border-mindful-border rounded-lg px-4 py-2 text-mindful-text focus:outline-none focus:border-mindful-accent transition-all placeholder:text-mindful-text/20 resize-none"></textarea>
+                </div>
+
+                <div class="pt-4">
+                    <button type="submit"
+                        class="w-full bg-mindful-accent hover:bg-mindful-accent-dark text-background-dark font-bold py-3 rounded-lg transition-colors shadow-lg shadow-mindful-accent/20">
+                        Create Goal
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Progress Modal -->
+    <div id="progress-modal"
+        class="fixed inset-0 z-50 hidden flex items-center justify-center bg-black/80 backdrop-blur-sm opacity-0 transition-opacity duration-300">
+        <div
+            class="bg-surface-dark w-full max-w-sm rounded-2xl border border-mindful-border shadow-2xl transform scale-95 transition-transform duration-300 overflow-hidden mx-4">
+            <div class="p-6 text-center">
+                <div class="w-16 h-16 rounded-full bg-mindful-accent/10 flex items-center justify-center mx-auto mb-4">
+                    <span id="progress-icon"
+                        class="material-icons-round text-3xl text-mindful-accent">track_changes</span>
+                </div>
+                <h3 id="progress-title" class="text-xl font-serif text-mindful-text mb-1">Update Progress</h3>
+                <p id="progress-desc" class="text-sm text-mindful-text/60 mb-6">Record your latest achievement.</p>
+
+                <form id="progress-form" class="space-y-4">
+                    <input type="hidden" id="progress-goal-id">
+
+                    <!-- Dynamic Input Inserted Here -->
+                    <div id="progress-input-container"></div>
+
+                    <div class="grid grid-cols-2 gap-3 mt-6">
+                        <button type="button" onclick="closeProgressModal()"
+                            class="w-full px-4 py-2 rounded-lg border border-mindful-border text-mindful-text hover:bg-white/5 transition-colors">
+                            Cancel
+                        </button>
+                        <button type="submit"
+                            class="w-full px-4 py-2 rounded-lg bg-mindful-accent text-background-dark font-bold hover:bg-mindful-accent-dark transition-colors">
+                            Update
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div id="delete-modal"
+        class="fixed inset-0 z-50 hidden flex items-center justify-center bg-black/80 backdrop-blur-sm opacity-0 transition-opacity duration-300">
+        <div
+            class="bg-surface-dark w-full max-w-sm rounded-2xl border border-mindful-border shadow-2xl transform scale-95 transition-transform duration-300 overflow-hidden mx-4">
+            <div class="p-6 text-center">
+                <div class="w-16 h-16 rounded-full bg-red-500/10 flex items-center justify-center mx-auto mb-4">
+                    <span class="material-icons-round text-3xl text-red-500">warning</span>
+                </div>
+                <h3 class="text-xl font-serif text-mindful-text mb-1">Delete Goal?</h3>
+                <p class="text-sm text-mindful-text/60 mb-6">This action cannot be undone. Are you sure you want to
+                    remove this aspiration?</p>
+
+                <input type="hidden" id="delete-goal-id">
+
+                <div class="grid grid-cols-2 gap-3 mt-6">
+                    <button onclick="closeDeleteModal()"
+                        class="w-full px-4 py-2 rounded-lg border border-mindful-border text-mindful-text hover:bg-white/5 transition-colors">
+                        Cancel
+                    </button>
+                    <button onclick="confirmDelete()"
+                        class="w-full px-4 py-2 rounded-lg bg-red-500 text-white font-bold hover:bg-red-600 transition-colors shadow-lg shadow-red-500/20">
+                        Delete
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Delete Confirmation Modal -->
+    <div id="ai-delete-modal"
+        class="fixed inset-0 z-[60] hidden flex items-center justify-center bg-black/80 backdrop-blur-sm opacity-0 transition-opacity duration-300">
+        <div
+            class="bg-surface-dark w-full max-w-sm rounded-2xl border border-mindful-border shadow-2xl transform scale-95 transition-transform duration-300 overflow-hidden mx-4">
+            <div class="p-6 text-center">
+                <div class="w-16 h-16 rounded-full bg-red-500/10 flex items-center justify-center mx-auto mb-4">
+                    <span class="material-icons-round text-3xl text-red-500">cleaning_services</span>
+                </div>
+                <h3 class="text-xl font-serif text-mindful-text mb-1">Clear Chat History?</h3>
+                <p class="text-sm text-mindful-text/60 mb-6">This will remove all messages from your current session.
+                    This action cannot be undone.</p>
+
+                <div class="grid grid-cols-2 gap-3 mt-6">
+                    <button id="ai-cancel-delete-btn"
+                        class="w-full px-4 py-2 rounded-lg border border-mindful-border text-mindful-text hover:bg-white/5 transition-colors">
+                        Cancel
+                    </button>
+                    <button id="ai-confirm-delete-btn"
+                        class="w-full px-4 py-2 rounded-lg bg-red-500 text-white font-bold hover:bg-red-600 transition-colors shadow-lg shadow-red-500/20">
+                        Clear Chat
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div> </button>
+    </div>
+    </div>
+    </div>
+    </div>
+
+    <script src="../common/diary_data.js"></script>
+    <script src="script.js?v=2"></script>
+</body>
+
+</html>

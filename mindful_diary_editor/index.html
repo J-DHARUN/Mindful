@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Mindful Diary - Theme Synced</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#d4a574",
+                        "primary-dark": "#b88a5c",
+                        "background-dark": "#0a0e1a",
+                        "surface-dark": "#131b2e",
+                        "text-main": "#e8e6e3",
+                        "sidebar-bg": "#0f1523",
+                        "mindful-bg": "#0a0e1a", // Keep for legacy compatibility if needed
+                        "mindful-surface": "#131b2e",
+                        "mindful-text": "#e8e6e3",
+                        "mindful-gold": "#d4a574",
+                    },
+                    fontFamily: {
+                        "display": ["Crimson Pro", "serif"],
+                        "body": ["DM Sans", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "2xl": "2rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;500;600;700&amp;family=DM+Sans:wght@400;500;700&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <style>
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #141b2d;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d4a574;
+        }
+
+        .editor-content:focus {
+            outline: none;
+        }
+
+        body {
+            background-color: #0a0e1a;
+            color: #e8e6e3;
+        }
+
+        .editor-content:empty:before {
+            content: attr(placeholder);
+            color: #94a3b8;
+            /* slate-400 */
+            font-style: italic;
+            cursor: text;
+        }
+    </style>
+</head>
+
+<body class="bg-mindful-bg text-mindful-text font-display min-h-screen flex overflow-hidden">
+    <aside
+        class="fixed top-0 left-0 z-40 w-64 h-screen transition-transform -translate-x-full lg:translate-x-0 border-r border-slate-800 bg-sidebar-bg">
+        <div class="h-full px-6 py-8 overflow-y-auto flex flex-col justify-between">
+            <div>
+                <a class="flex items-center mb-10 group" href="#">
+                    <div
+                        class="w-10 h-10 rounded-xl bg-primary/20 flex items-center justify-center mr-3 group-hover:bg-primary/30 transition-colors border border-primary/20">
+                        <span class="material-icons-round text-primary text-2xl">spa</span>
+                    </div>
+                    <span
+                        class="self-center text-2xl font-display font-bold whitespace-nowrap text-text-main tracking-tight">Mindful</span>
+                </a>
+                <ul class="space-y-1 font-medium text-sm">
+                    <li>
+                        <a class="flex items-center p-3 text-slate-400 rounded-lg hover:bg-slate-800 group transition-all duration-200 hover:text-primary"
+                            href="../mindful_home_dashboard/index.html">
+                            <span
+                                class="material-icons-round group-hover:text-primary transition-colors">dashboard</span>
+                            <span class="ml-3">Home</span>
+                        </a>
+                    </li>
+                    <li class="relative">
+                        <div
+                            class="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-8 rounded-r-full bg-gradient-to-b from-[#d4a574] to-[#a67c52] -ml-6">
+                        </div>
+                        <a class="flex items-center p-3 text-primary bg-primary/10 rounded-lg group"
+                            href="./index.html">
+                            <span class="material-icons-round">book</span>
+                            <span class="ml-3 font-semibold">Diary</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="flex items-center p-3 text-slate-400 rounded-lg hover:bg-slate-800 group transition-all duration-200 hover:text-primary"
+                            href="../mindful_insights_&_patterns/index.html">
+                            <span
+                                class="material-icons-round group-hover:text-primary transition-colors">insights</span>
+                            <span class="ml-3">Insights</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="flex items-center p-3 text-slate-400 rounded-lg hover:bg-slate-800 group transition-all duration-200 hover:text-primary"
+                            href="../mindful_personal_goals/index.html">
+                            <span
+                                class="material-icons-round group-hover:text-primary transition-colors">track_changes</span>
+                            <span class="ml-3">Goals</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="flex items-center p-3 text-slate-400 rounded-lg hover:bg-slate-800 group transition-all duration-200 hover:text-primary"
+                            href="../mindful_journal_timeline/index.html">
+                            <span
+                                class="material-icons-round group-hover:text-primary transition-colors">calendar_today</span>
+                            <span class="ml-3">Calendar</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            <div class="space-y-4">
+                <div
+                    class="flex items-center p-3 bg-slate-800/50 rounded-xl cursor-pointer hover:bg-slate-800 transition-colors border border-transparent hover:border-slate-700">
+                    <a id="sidebar-profile-img" class="w-10 h-10 overflow-hidden rounded-full border border-primary/30"
+                        href="../settings__look_&_security_1/index.html">
+                        <img alt="User profile photo" class="w-full h-full object-cover"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuB2c-1pMH72l01WzFDO_L22oXbR61tBRZR7VzsiHPrtvkvPaaJ1SQ6zDnYopqMRNSTFpK0SkEZZvo-i4ERskCjeOTNgh67yBdYiPFv4gzAVqYak-F8QYMtJA-Itsqu_VgwZSXjVDp4U_Ac6anLAm8aiDYtmZiZVmi_xb4w_UegS44nTyvag_Drx7vEAMivOIxPDAIULzccEtk3nov4VCq1SIzHdD2QpVa67KGVesEfZ2ywv7xf9HQx3Yv947OfBfNfo6zZmFH8gcTU" />
+                    </a>
+                    <div class="pl-3">
+                        <a id="sidebar-profile-name"
+                            class="text-sm font-semibold text-text-main hover:text-primary transition-colors"
+                            href="../settings__look_&_security_1/index.html">Elena R.</a>
+                        <div class="text-xs text-slate-400">Free Plan</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </aside>
+    <main class="flex-1 lg:ml-64 h-screen overflow-hidden bg-background-dark">
+        <header
+            class="h-16 border-b border-white/5 flex items-center justify-between px-6 bg-mindful-bg/80 backdrop-blur-md sticky top-0 z-40">
+            <div class="flex items-center gap-4">
+                <a href="../mindful_home_dashboard/index.html"
+                    class="p-2 rounded-full hover:bg-white/5 transition-colors text-mindful-text-muted">
+                    <span class="material-icons-round text-xl">arrow_back</span>
+                </a>
+                <div class="flex flex-col">
+                    <div
+                        class="flex items-center gap-2 text-xs font-medium text-mindful-text-muted uppercase tracking-wider">
+                        <span class="hover:text-mindful-gold cursor-pointer transition-colors">Journal</span>
+                    </div>
+                    <div id="entry-date" class="text-sm font-semibold text-mindful-text">
+                        Tuesday, Oct 24
+                    </div>
+                </div>
+            </div>
+            <div class="flex items-center gap-4">
+                <span id="save-status" class="text-xs text-mindful-text-muted flex items-center gap-1.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-green-500"></span>
+                    Saved just now
+                </span>
+                <div class="h-6 w-[1px] bg-white/10 mx-2"></div>
+                <button
+                    class="p-2 rounded-full bg-white/5 hover:bg-mindful-gold/20 hover:text-mindful-gold transition-all">
+                    <span class="material-icons-round text-xl">settings</span>
+                </button>
+                <div
+                    class="w-8 h-8 rounded-full bg-mindful-gold/20 border border-mindful-gold/30 flex items-center justify-center text-mindful-gold font-bold text-xs overflow-hidden">
+                    <img class="w-full h-full object-cover" data-alt="User profile avatar portrait"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuAxsrDMAZW141cJdOFUb0BUrsEeQPIkiqOfIp7FtJkVOPUYbyFTUQoDKBPwTyVfJFIa4LkFLNsAsMygfnF43RFgWdv-5LeD1V3kPhXcNczGApk8vE60cVn7D-PhWvV8zrHnXb6HOJ_Xikd0dr5dw_IyTpYe2XeEMNhYm5jLIS7iEs-xg9P-_bTS9oHRsr7W1XjPEqDn1yUKQ76sTcY18s5lun31ZIJtU5Cb7wnEJ620mi9g2G4gJhI2jOjTzbWpKOFVCU_nVZKuF1w" />
+                </div>
+            </div>
+        </header>
+        <main class="flex-1 flex overflow-hidden">
+            <section class="w-3/5 h-full flex flex-col relative border-r border-white/5 bg-mindful-bg">
+                <div class="absolute top-6 left-1/2 -translate-x-1/2 z-20">
+                    <div
+                        class="flex items-center gap-1 p-1.5 bg-mindful-surface border border-white/5 rounded-2xl shadow-xl shadow-black/40 backdrop-blur-sm">
+                        <div class="group relative">
+                            <button id="btn-ai-summarize"
+                                class="p-2.5 rounded-xl hover:bg-mindful-gold/10 text-mindful-text-muted hover:text-mindful-gold transition-all flex items-center justify-center">
+                                <span class="material-icons-round text-[20px]">short_text</span>
+                            </button>
+                            <span
+                                class="absolute -bottom-8 left-1/2 -translate-x-1/2 px-2 py-1 bg-black text-white text-[10px] rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap">Summarize</span>
+                        </div>
+
+                        <div class="group relative">
+                            <button id="btn-ai-sentiment"
+                                class="p-2.5 rounded-xl bg-mindful-gold/10 text-mindful-gold border border-mindful-gold/20 shadow-inner flex items-center justify-center ring-1 ring-mindful-gold/20">
+                                <span class="material-icons-round text-[20px]">psychology</span>
+                            </button>
+                            <span
+                                class="absolute -bottom-8 left-1/2 -translate-x-1/2 px-2 py-1 bg-black text-white text-[10px] rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap">Sentiment</span>
+                        </div>
+                        <div class="group relative">
+                            <button id="btn-ai-reflect"
+                                class="p-2.5 rounded-xl hover:bg-mindful-gold/10 text-mindful-text-muted hover:text-mindful-gold transition-all flex items-center justify-center">
+                                <span class="material-icons-round text-[20px]">auto_awesome</span>
+                            </button>
+                            <span
+                                class="absolute -bottom-8 left-1/2 -translate-x-1/2 px-2 py-1 bg-black text-white text-[10px] rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap">Reflect</span>
+                        </div>
+                        <div class="w-[1px] h-6 bg-white/10 mx-1"></div>
+                        <div class="group relative">
+                            <button id="btn-ai-tags"
+                                class="p-2.5 rounded-xl hover:bg-mindful-gold/10 text-mindful-text-muted hover:text-mindful-gold transition-all flex items-center justify-center">
+                                <span class="material-icons-round text-[20px]">label</span>
+                            </button>
+                            <span
+                                class="absolute -bottom-8 left-1/2 -translate-x-1/2 px-2 py-1 bg-black text-white text-[10px] rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap">Tags</span>
+                        </div>
+                        <div class="group relative">
+                            <button id="btn-ai-highlights"
+                                class="p-2.5 rounded-xl hover:bg-mindful-gold/10 text-mindful-text-muted hover:text-mindful-gold transition-all flex items-center justify-center">
+                                <span class="material-icons-round text-[20px]">highlight</span>
+                            </button>
+                            <span
+                                class="absolute -bottom-8 left-1/2 -translate-x-1/2 px-2 py-1 bg-black text-white text-[10px] rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap">Highlights</span>
+                        </div>
+                        <div class="group relative">
+                            <button id="btn-ai-improve"
+                                class="p-2.5 rounded-xl hover:bg-mindful-gold/10 text-mindful-text-muted hover:text-mindful-gold transition-all flex items-center justify-center">
+                                <span class="material-icons-round text-[20px]">tips_and_updates</span>
+                            </button>
+                            <span
+                                class="absolute -bottom-8 left-1/2 -translate-x-1/2 px-2 py-1 bg-black text-white text-[10px] rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap">Improve</span>
+                        </div>
+                        <div class="group relative">
+                            <button id="btn-ai-goals"
+                                class="p-2.5 rounded-xl hover:bg-mindful-gold/10 text-mindful-text-muted hover:text-mindful-gold transition-all flex items-center justify-center">
+                                <span class="material-icons-round text-[20px]">flag</span>
+                            </button>
+                            <span
+                                class="absolute -bottom-8 left-1/2 -translate-x-1/2 px-2 py-1 bg-black text-white text-[10px] rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap">Goals</span>
+                        </div>
+                        <div class="group relative">
+                            <button id="btn-ai-trends"
+                                class="p-2.5 rounded-xl hover:bg-mindful-gold/10 text-mindful-text-muted hover:text-mindful-gold transition-all flex items-center justify-center">
+                                <span class="material-icons-round text-[20px]">insights</span>
+                            </button>
+                            <span
+                                class="absolute -bottom-8 left-1/2 -translate-x-1/2 px-2 py-1 bg-black text-white text-[10px] rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap">Trends</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex-1 overflow-y-auto px-[10%] pt-28 pb-20 custom-scrollbar">
+                    <textarea id="entry-title"
+                        class="w-full bg-transparent border-none text-4xl font-serif text-mindful-text placeholder-mindful-text-muted/50 focus:ring-0 px-0 mb-6 font-bold resize-none overflow-hidden"
+                        placeholder="Untitled Entry" rows="1"></textarea>
+
+                    <div class="relative group h-full flex flex-col">
+                        <textarea id="entry-content"
+                            class="w-full flex-1 bg-transparent border-none text-xl leading-relaxed text-mindful-text/90 placeholder-mindful-text-muted/40 focus:ring-0 px-0 resize-none font-serif custom-scrollbar min-h-[60vh]"
+                            placeholder="Start writing here..."></textarea>
+                    </div>
+                </div>
+
+            </section>
+            <section
+                class="w-2/5 h-full bg-mindful-surface/50 border-l border-white/5 flex flex-col relative overflow-hidden">
+                <div
+                    class="absolute top-0 right-0 w-full h-64 bg-gradient-to-b from-mindful-gold/5 to-transparent pointer-events-none">
+                </div>
+                <div class="px-8 pt-8 pb-4 z-10">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-lg font-bold text-mindful-text flex items-center gap-2">
+                            <span class="material-icons-round text-mindful-gold">auto_awesome</span>
+                            AI Insights
+                        </h2>
+                        <button
+                            class="text-xs text-mindful-text-muted hover:text-mindful-gold transition-colors uppercase tracking-wider font-semibold">
+                            View History
+                        </button>
+                    </div>
+                    <div
+                        class="inline-flex items-center gap-2 bg-mindful-gold/10 border border-mindful-gold/20 rounded-full px-4 py-1.5 mb-2">
+                        <span class="w-2 h-2 rounded-full bg-mindful-gold animate-pulse"></span>
+                        <span class="text-xs font-semibold text-mindful-gold uppercase tracking-wide">Analysis:
+                            Emotional Sentiment</span>
+                    </div>
+                </div>
+                <div id="ai-results-container" class="flex-1 overflow-y-auto px-8 pb-8 space-y-6">
+                    <!-- Default Content: Emotional Landscape -->
+                    <div class="bg-mindful-surface rounded-2xl p-6 border border-white/5 shadow-sm">
+                        <div class="flex items-start justify-between mb-4">
+                            <div>
+                                <h3 class="font-bold text-mindful-text mb-1">Emotional Landscape</h3>
+                                <p class="text-xs text-mindful-text-muted">Based on your entry</p>
+                            </div>
+                            <div class="p-2 bg-mindful-gold/10 rounded-lg text-mindful-gold">
+                                <span class="material-icons-round text-xl">pie_chart</span>
+                            </div>
+                        </div>
+                        <div class="space-y-4">
+                            <div>
+                                <div class="flex justify-between text-xs mb-1.5">
+                                    <span class="font-medium text-mindful-text-muted">Anxiety</span>
+                                    <span id="sentiment-anxiety-pct" class="font-bold text-mindful-text">0%</span>
+                                </div>
+                                <div class="h-2 w-full bg-white/5 rounded-full overflow-hidden">
+                                    <div id="sentiment-anxiety-bar"
+                                        class="h-full bg-gradient-to-r from-orange-400 to-mindful-gold w-[0%] rounded-full transition-all duration-700">
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs mb-1.5">
+                                    <span class="font-medium text-mindful-text-muted">Relief &amp; Calm</span>
+                                    <span id="sentiment-calm-pct" class="font-bold text-mindful-text">0%</span>
+                                </div>
+                                <div class="h-2 w-full bg-white/5 rounded-full overflow-hidden">
+                                    <div id="sentiment-calm-bar"
+                                        class="h-full bg-gradient-to-r from-teal-400 to-teal-600 w-[0%] rounded-full transition-all duration-700">
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs mb-1.5">
+                                    <span class="font-medium text-mindful-text-muted">Connection</span>
+                                    <span id="sentiment-connection-pct" class="font-bold text-mindful-text">0%</span>
+                                </div>
+                                <div class="h-2 w-full bg-white/5 rounded-full overflow-hidden">
+                                    <div id="sentiment-connection-bar"
+                                        class="h-full bg-gradient-to-r from-indigo-400 to-indigo-600 w-[0%] rounded-full transition-all duration-700">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-white/5">
+                            <p class="text-sm text-mindful-text/80 leading-relaxed">
+                                <span class="text-mindful-gold font-bold">Observation:</span> <span
+                                    id="dates-observation">Start writing or click "AI Analysis" to see your emotional
+                                    landscape.</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <button id="btn-save-entry"
+                        class="flex items-center justify-center gap-2 py-3 rounded-2xl border border-white/10 text-mindful-text-muted hover:bg-white/5 hover:border-mindful-gold/50 hover:text-mindful-gold transition-all text-sm font-medium group">
+                        <span
+                            class="material-icons-round text-lg group-hover:scale-110 transition-transform">save</span>
+                        Save Entry
+                    </button>
+                    <button id="btn-ai-analysis"
+                        class="flex items-center justify-center gap-2 py-3 rounded-2xl border border-white/10 text-mindful-text-muted hover:bg-white/5 hover:border-mindful-gold/50 hover:text-mindful-gold transition-all text-sm font-medium group">
+                        <span
+                            class="material-icons-round text-lg group-hover:scale-110 transition-transform">auto_awesome</span>
+                        AI Analysis
+                    </button>
+                </div>
+                </div>
+            </section>
+        </main>
+        </div>
+        <script src="../common/diary_data.js"></script>
+        <script src="script.js"></script>
+</body>
+
+</html>
